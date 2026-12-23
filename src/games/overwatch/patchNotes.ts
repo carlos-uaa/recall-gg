@@ -47,7 +47,402 @@ export interface PatchNote {
 
 export const OVERWATCH_PATCHES: PatchNote[] = [
   // ==========================================
-  // PARCHE 1: MID-SEASON NOVIEMBRE 2026 (AYER)
+  // PARCHE 1: HOTFIX DE DICIEMBRE 2026 (TEMPORADA 6)
+  // ==========================================
+  {
+    id: 'patch-2026-12-18',
+    version: '2.16.1',
+    date: '2026-12-18',
+    displayDate: '18 de Diciembre de 2026',
+    title: 'Hotfix de Diciembre: Reversión de Matanza en Junker Queen, Ajustes 6v6 y Correcciones de Hudson',
+    patchType: 'hotfix',
+    badgeLabel: 'Hotfix S6',
+    summary:
+      'Ajustes de emergencia tras el lanzamiento de Temporada 6. Junker Queen revierte el enfriamiento de Matanza a 9s, se recortan los pisos mínimos de daño explosivo en Anran, Junkrat, Venture e Illari, se ajusta la durabilidad de tanques en 6v6 (D.Va, Reinhardt, D.Mon, Wrecking Ball) y se corrigen exploits de mitigación e impulso con Gancho de impulso en Hudson.',
+    developerIntro:
+      'Tras observar la primera semana de la Temporada 6 y la cola competitiva 6v6, estamos ajustando valores atípicos de supervivencia y daño mínimo, además de resolver errores críticos de física y mitigación en nuestro nuevo héroe Hudson.',
+    affectedHeroIds: ['hudson', 'junker-queen', 'dva', 'reinhardt', 'dmon', 'wrecking-ball', 'orisa', 'anran', 'junkrat', 'venture', 'illari', 'sojourn'],
+    systemChanges: [
+      {
+        title: 'Correcciones de Hudson y Sojourn (Evento Festivo)',
+        category: 'Sistema',
+        description:
+          'Se corrigió un error que otorgaba mitigación de daño desproporcionada con Paraguas blindado y un exploit de física que lanzaba a Hudson distancias anormales con Gancho de impulso. También se corrigió el clipping del disparo cargado del Cañón de riel de Sojourn.',
+      },
+      {
+        title: 'Rebalanceo de 6v6 Competitivo',
+        category: 'Modos de Juego',
+        description:
+          'Reducción de curación en combate fijada en 10% (frente al 30% anterior) y daño de golpe cuerpo a cuerpo ajustado a 30 sin repulsión para equilibrar el ritmo de peleas 6v6.',
+      },
+    ],
+    heroChanges: [
+      {
+        heroId: 'junker-queen',
+        heroName: 'Junker Queen',
+        role: 'tank',
+        subrole: 'Baluarte',
+        overallImpact: 'nerf',
+        developerNotes:
+          'Tras los buffs de noviembre y la reducción global de repulsiones, Junker Queen estaba dominando demasiado las peleas en espacios cerrados.',
+        abilities: [
+          {
+            abilityName: 'Matanza (Carnage)',
+            impact: 'nerf',
+            summary: 'Tiempo de reutilización revertido en 5v5 y 6v6.',
+            previousValue: '7 segundos',
+            newValue: '9 segundos',
+            details: 'Reduce la frecuencia de combos de hacha continuos en el frente.',
+          },
+        ],
+      },
+      {
+        heroId: 'hudson',
+        heroName: 'Hudson',
+        role: 'damage',
+        subrole: 'Especialista',
+        overallImpact: 'adjustment',
+        developerNotes:
+          'Corregimos problemas técnicos de lanzamiento en Paraguas blindado, Refriega y Gancho de impulso para estabilizar su rendimiento competitivo.',
+        abilities: [
+          {
+            abilityName: 'Paraguas blindado / Gancho de impulso',
+            impact: 'adjustment',
+            summary: 'Corrección de métricas de mitigación y física de impulso extremo.',
+            previousValue: 'Mitigación anómala y super-impulsos en bordes',
+            newValue: 'Comportamiento estándar y colisiones de Refriega corregidas',
+          },
+        ],
+      },
+      {
+        heroId: 'orisa',
+        heroName: 'Orisa',
+        role: 'tank',
+        subrole: 'Baluarte',
+        overallImpact: 'nerf',
+        developerNotes:
+          'Seguimos reduciendo el desplazamiento excesivo en habilidades defensivas de tanques.',
+        abilities: [
+          {
+            abilityName: 'Giro de jabalina (5v5)',
+            impact: 'nerf',
+            summary: 'Repulsión inicial al contacto reducida.',
+            previousValue: '18',
+            newValue: '12',
+          },
+        ],
+      },
+      {
+        heroId: 'dva',
+        heroName: 'D.Va',
+        role: 'tank',
+        subrole: 'Iniciador',
+        overallImpact: 'nerf',
+        developerNotes:
+          'En 6v6, D.Va estaba absorbiendo demasiado daño y castigando en exceso a objetivos de 200 HP.',
+        abilities: [
+          {
+            abilityName: 'Salud del Meka y Cañones de fusión (6v6)',
+            impact: 'nerf',
+            summary: 'Salud base del Meka y daño por perdigón reducidos en 6v6.',
+            previousValue: '350 HP base (600 total) · 2.0 daño/perdigón',
+            newValue: '325 HP base (575 total) · 1.8 daño/perdigón',
+          },
+        ],
+      },
+      {
+        heroId: 'wrecking-ball',
+        heroName: 'Wrecking Ball',
+        role: 'tank',
+        subrole: 'Iniciador',
+        overallImpact: 'adjustment',
+        developerNotes:
+          'Ajuste de ventana defensiva y daño de rodado en 6v6 compensado con menor enfriamiento en Martinete.',
+        abilities: [
+          {
+            abilityName: 'Escudo adaptable / Martinete / Bola de fuego (6v6)',
+            impact: 'adjustment',
+            summary: 'Escudo adaptable dura menos y Bola de fuego hace menos daño, pero Martinete vuelve más rápido.',
+            previousValue: 'Escudo 7s · Martinete 10s · Bola de fuego 60 daño',
+            newValue: 'Escudo 6s · Martinete 8s · Bola de fuego 50 daño',
+          },
+        ],
+      },
+      {
+        heroId: 'illari',
+        heroName: 'Illari',
+        role: 'support',
+        subrole: 'Superviviente',
+        overallImpact: 'nerf',
+        abilities: [
+          {
+            abilityName: 'Rifle solar',
+            impact: 'nerf',
+            summary: 'Daño mínimo del disparo principal reducido.',
+            previousValue: '25 de daño mínimo',
+            newValue: '15 de daño mínimo',
+          },
+        ],
+      },
+      {
+        heroId: 'junkrat',
+        heroName: 'Junkrat',
+        role: 'damage',
+        subrole: 'Especialista',
+        overallImpact: 'nerf',
+        abilities: [
+          {
+            abilityName: 'Mina de conmoción',
+            impact: 'nerf',
+            summary: 'Daño mínimo por explosión reducido tras los cambios de vida.',
+            previousValue: '55 de daño mínimo',
+            newValue: '50 de daño mínimo',
+          },
+        ],
+      },
+      {
+        heroId: 'venture',
+        heroName: 'Venture',
+        role: 'damage',
+        subrole: 'Flanqueador',
+        overallImpact: 'nerf',
+        abilities: [
+          {
+            abilityName: 'Excavar (Burrow)',
+            impact: 'nerf',
+            summary: 'Daño mínimo al emerger ajustado.',
+            previousValue: '55 de daño mínimo',
+            newValue: '50 de daño mínimo',
+          },
+        ],
+      },
+    ],
+  },
+
+  // ==========================================
+  // PARCHE 2: LANZAMIENTO TEMPORADA 6: CHASING SHADOWS (8 DIC 2026)
+  // ==========================================
+  {
+    id: 'patch-2026-12-08',
+    version: '2.16.0',
+    date: '2026-12-08',
+    displayDate: '8 de Diciembre de 2026',
+    title: 'Temporada 6: Chasing Shadows — Nuevo Héroe Hudson, Rework de Blizzard World y Reducción de Knockbacks',
+    patchType: 'season-launch',
+    badgeLabel: 'Temporada 6',
+    summary:
+      'Llega Hudson, nuevo héroe de Daño (subrol Especialista), un detective privado ómnico de Nueva York con gancho, paraguas irrompible y cortina de humo. Además se lanza el rework competitivo de Blizzard World, la cola 6v6 con balance independiente y una limpieza global de micro-repulsiones en 39 héroes.',
+    developerIntro:
+      'Bienvenidos a Temporada 6: Chasing Shadows. Nuestro objetivo principal de balance es reducir el exceso de desplazamiento involuntario y micro-knockbacks en todo el elenco, devolver protagonismo al posicionamiento y presentar a Hudson junto con la remodelación integral de Blizzard World.',
+    affectedHeroIds: ['hudson', 'dva', 'dmon', 'doomfist', 'hazard', 'mauga', 'reinhardt', 'sigma', 'orisa', 'freja', 'venture'],
+    systemChanges: [
+      {
+        title: 'Nuevo Héroe de Daño: Hudson (Subrol Especialista)',
+        category: 'Sistema',
+        description:
+          'Detective privado ómnico de 250 HP con Interrogadora (ráfaga de 4 disparos), Paraguas blindado (barrera irrompible + repulsión), Gancho de impulso, Refriega (ralentización), pasiva Vigilancia y definitiva Cortina de humo.',
+      },
+      {
+        title: 'Eliminación Global de Micro-Repulsiones y Knockback en Cuerpo a Cuerpo',
+        category: 'Sistema',
+        description:
+          'El golpe cuerpo a cuerpo rápido ya no aplica repulsión. Además, se eliminaron micro-empujes en habilidades que no tienen identidad de desplazamiento como el Martillo de Reinhardt y las Hiperesferas de Sigma.',
+      },
+      {
+        title: 'Rework Competitivo de Blizzard World',
+        category: 'Mapas',
+        description:
+          'Rediseño integral en los puntos A, B y C, incluyendo una nueva estructura de barco pirata en el Punto A para mejorar las rutas de ataque y reducir cuellos de botella opresivos.',
+      },
+      {
+        title: 'Balance Independiente para 6v6 Competitivo (4 Semanas)',
+        category: 'Modos de Juego',
+        description:
+          'Se introduce una rama de balance separada de 5v5 para la mini-temporada 6v6, ajustando la salud base de la mayoría de DPS y Soportes a 200 HP.',
+      },
+    ],
+    heroChanges: [
+      {
+        heroId: 'hudson',
+        heroName: 'Hudson',
+        role: 'damage',
+        subrole: 'Especialista',
+        overallImpact: 'rework',
+        developerNotes:
+          'Hudson combina la agilidad vertical de un flanqueador con herramientas defensivas tácticas para disputar ángulos y cegar al equipo rival.',
+        abilities: [
+          {
+            abilityName: 'Kit Completo + Perks (Temporada 6)',
+            impact: 'buff',
+            summary: 'Disponible desde el día 1 en todos los modos con 250 HP y pasiva Especialista (+50% velocidad de recarga tras baja).',
+            newValue: 'Interrogadora · Paraguas blindado · Gancho de impulso · Refriega · Cortina de humo',
+          },
+        ],
+      },
+      {
+        heroId: 'mauga',
+        heroName: 'Mauga',
+        role: 'tank',
+        subrole: 'Bruiser',
+        overallImpact: 'adjustment',
+        developerNotes:
+          'Reequilibramos la proporción entre armadura y salud base de Mauga manteniendo su total de vida para que el meta de poke tenga mayor respuesta.',
+        abilities: [
+          {
+            abilityName: 'Distribución de Salud y Armadura',
+            impact: 'adjustment',
+            summary: 'Armadura reducida en 25 y trasladada a salud base.',
+            previousValue: '425 HP + 150 Armadura',
+            newValue: '450 HP + 125 Armadura',
+          },
+        ],
+      },
+      {
+        heroId: 'dva',
+        heroName: 'D.Va',
+        role: 'tank',
+        subrole: 'Iniciador',
+        overallImpact: 'adjustment',
+        abilities: [
+          {
+            abilityName: 'Impulsores mejorados (Perk Menor)',
+            impact: 'nerf',
+            summary: 'Duración adicional de propulsores ligeramente reducida.',
+            previousValue: '+0.5 segundos',
+            newValue: '+0.4 segundos',
+          },
+          {
+            abilityName: 'Repetidor de fusión portátil',
+            impact: 'buff',
+            summary: 'Dispersión máxima reducida y recuperación mucho más rápida.',
+            previousValue: '1.75° dispersión · 1.0s recuperación',
+            newValue: '1.6° dispersión · 0.4s recuperación',
+          },
+        ],
+      },
+      {
+        heroId: 'dmon',
+        heroName: 'D.Mon',
+        role: 'tank',
+        subrole: 'Bruiser',
+        overallImpact: 'buff',
+        abilities: [
+          {
+            abilityName: 'Golpe ascendente (Surging Strike)',
+            impact: 'buff',
+            summary: 'Tiempo de reutilización reducido para mayor fluidez en el frente.',
+            previousValue: '6 segundos',
+            newValue: '5 segundos',
+          },
+        ],
+      },
+      {
+        heroId: 'doomfist',
+        heroName: 'Doomfist',
+        role: 'tank',
+        subrole: 'Iniciador',
+        overallImpact: 'nerf',
+        abilities: [
+          {
+            abilityName: 'Cañón de mano',
+            impact: 'nerf',
+            summary: 'Tiempo de recarga por proyectil incrementado.',
+            previousValue: '0.4 segundos',
+            newValue: '0.5 segundos',
+          },
+        ],
+      },
+      {
+        heroId: 'hazard',
+        heroName: 'Hazard',
+        role: 'tank',
+        subrole: 'Iniciador',
+        overallImpact: 'nerf',
+        abilities: [
+          {
+            abilityName: 'Espina ósea (Bonespur)',
+            impact: 'nerf',
+            summary: 'Daño por perdigón ligeramente reducido.',
+            previousValue: '7.5 por perdigón',
+            newValue: '7.0 por perdigón',
+          },
+        ],
+      },
+      {
+        heroId: 'reinhardt',
+        heroName: 'Reinhardt',
+        role: 'tank',
+        subrole: 'Baluarte',
+        overallImpact: 'adjustment',
+        abilities: [
+          {
+            abilityName: 'Martillo a reacción',
+            impact: 'adjustment',
+            summary: 'Se elimina la micro-repulsión pasiva de los golpes de martillo para estabilizar la puntería de ambos equipos.',
+          },
+        ],
+      },
+      {
+        heroId: 'sigma',
+        heroName: 'Sigma',
+        role: 'tank',
+        subrole: 'Baluarte',
+        overallImpact: 'adjustment',
+        abilities: [
+          {
+            abilityName: 'Hiperesferas',
+            impact: 'adjustment',
+            summary: 'Se elimina la micro-repulsión en la implosión directa de las esferas.',
+          },
+        ],
+      },
+    ],
+  },
+
+  // ==========================================
+  // PARCHE 3: ACTUALIZACIÓN DE NOVIEMBRE 2026
+  // ==========================================
+  {
+    id: 'patch-2026-11-18',
+    version: '2.15.0',
+    date: '2026-11-18',
+    displayDate: '18 de Noviembre de 2026',
+    title: 'Parche de Noviembre: Ajuste de Garra de Wrecking Ball y Detección de Sabotaje',
+    patchType: 'balance',
+    badgeLabel: 'Balance Nov',
+    summary:
+      'Actualización intermedia previa a la Temporada 6. Mejora a la velocidad de retracción de Wrecking Ball, ajustes de poderes en modo Estadio y despliegue del nuevo sistema automatizado de detección de sabotaje en partidas competitivas.',
+    affectedHeroIds: ['wrecking-ball'],
+    systemChanges: [
+      {
+        title: 'Detección Avanzada de Sabotaje en Partida',
+        category: 'UI / Calidad de Vida',
+        description:
+          'Nuevas herramientas de análisis automático para detectar y sancionar comportamiento disruptivo o abandono pasivo en partidas clasificatorias.',
+      },
+    ],
+    heroChanges: [
+      {
+        heroId: 'wrecking-ball',
+        heroName: 'Wrecking Ball',
+        role: 'tank',
+        subrole: 'Iniciador',
+        overallImpact: 'buff',
+        abilities: [
+          {
+            abilityName: 'Garra gancho (Retracción)',
+            impact: 'buff',
+            summary: 'Límite de velocidad base durante la retracción del gancho aumentado en +15%.',
+            previousValue: 'Velocidad base 100%',
+            newValue: 'Velocidad base 115%',
+          },
+        ],
+      },
+    ],
+  },
+
+  // ==========================================
+  // PARCHE 4: MID-SEASON NOVIEMBRE 2026
   // ==========================================
   {
     id: 'patch-2026-11-03',

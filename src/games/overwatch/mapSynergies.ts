@@ -956,6 +956,22 @@ export const HERO_MAP_PROFILES: Record<string, HeroMapSynergyProfile> = {
       'hanaoka': { score: -10, reason: 'Objetivos compactos que favorecen soportes de impacto grupal directo' },
     },
   },
+  hudson: {
+    archetypeSummary: 'Detective móvil de estilo Dive/Skirmish que domina mapas con verticalidad, múltiples ángulos de flanqueo y objetivos cerrados donde Cortina de humo y Paraguas blindado deciden la pelea.',
+    weights: { verticality: 2.5, flankOpenness: 2.3, tightChokes: 1.4, sightlines: -1.6 },
+    idealMaps: {
+      'midtown': { score: 15, reason: 'Su terreno natal: múltiples tejados y callejones ideales para balancearse con Gancho de impulso y emboscar con Cortina de humo' },
+      'dorado': { score: 14, reason: 'Alta verticalidad que permite tomar ángulos altos al instante y castigar francotiradores con Paraguas blindado' },
+      'watchpoint-gibraltar': { score: 14, reason: 'Gancho de impulso domina el control de pasarelas superiores y permite caer sobre la backline sin gastar recursos' },
+      'numbani': { score: 13, reason: 'Excelente movilidad entre pisos superiores y control del punto gracias a su pasiva Vigilancia' },
+      'blizzard-world': { score: 13, reason: 'El rework de Temporada 6 ofrece estructuras verticales y ángulos cortos perfectos para Refriega e Interrogadora' },
+    },
+    poorMaps: {
+      'circuit-royal': { score: -12, reason: 'Pasillos extremadamente largos y abiertos donde sufre mucho desgaste antes de entrar en rango efectivo' },
+      'havana': { score: -11, reason: 'Líneas de tiro muy extensas que castigan a Hudson en cuanto se queda sin Paraguas blindado' },
+      'junkertown': { score: -9, reason: 'El primer tramo abierto limita sus emboscadas hasta llegar a los interiores del punto B' },
+    },
+  },
 };
 
 function ratingFromScore(score: number): MapSynergyRating {

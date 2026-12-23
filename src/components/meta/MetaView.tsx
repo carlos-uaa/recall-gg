@@ -28,73 +28,10 @@ export const MetaView: React.FC<MetaViewProps> = ({ language = 'es', theme = 'da
   const [selectedRole, setSelectedRole] = useState<Role | 'all'>('all');
   const [search] = useState('');
 
-  // Tier List actualizada tras el Parche Oficial Mid-Season (Noviembre 2026)
-  const metaTiers: Record<string, string[]> = {
-    S: ['winston', 'tracer', 'sombra', 'kiriko'],
-    A: [
-      'junker-queen',
-      'dva',
-      'hazard',
-      'reaper',
-      'illari',
-      'dmon',
-      'shion',
-      'cassidy',
-      'sojourn',
-      'genji',
-      'torbjorn',
-      'vendetta',
-      'ana',
-      'doctrine',
-    ],
-    B: [
-      'mauga',
-      'zarya',
-      'orisa',
-      'sigma',
-      'ramattra',
-      'doomfist',
-      'wrecking-ball',
-      'bastion',
-      'hanzo',
-      'freja',
-      'soldier76',
-      'symmetra',
-      'widowmaker',
-      'lucio',
-      'baptiste',
-      'juno',
-      'wuyang',
-    ],
-    C: [
-      'jetpack-cat',
-      'domina',
-      'reinhardt',
-      'roadhog',
-      'anran',
-      'ashe',
-      'venture',
-      'junkrat',
-      'mei',
-      'pharah',
-      'echo',
-      'emre',
-      'sierra',
-      'brigitte',
-      'mizuki',
-      'moira',
-      'zenyatta',
-      'lifeweaver',
-      'mercy',
-    ],
-    D: [],
-  };
-
+  // Tier List dinámica sincronizada con heroes.ts (Temporada 6: Chasing Shadows · Diciembre 2026)
   const getTierForHero = (heroId: string): string => {
-    for (const [tier, heroList] of Object.entries(metaTiers)) {
-      if (heroList.includes(heroId)) return tier;
-    }
-    return 'B';
+    const hero = OVERWATCH_HEROES.find(h => h.id === heroId);
+    return hero?.tier || 'B';
   };
 
   const filteredHeroes = OVERWATCH_HEROES.filter(h => {
@@ -184,23 +121,23 @@ export const MetaView: React.FC<MetaViewProps> = ({ language = 'es', theme = 'da
           </div>
 
           <div className="flex flex-col gap-2">
-            {/* Buffs Pills */}
+            {/* Buffs / New Hero Pills */}
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="px-2 py-0.5 rounded-xl text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
-                <TrendingUp className="w-3.5 h-3.5" />
-                Junker Queen (+50 HP · Carnicería 7s) → Tier A
+              <span className="px-2 py-0.5 rounded-xl text-[11px] font-bold bg-orange-500/15 text-orange-400 border border-orange-500/40 flex items-center gap-1">
+                <Sparkles className="w-3.5 h-3.5" />
+                {language === 'en' ? 'NEW HERO: Hudson (Specialist) → Tier A' : 'NUEVO HÉROE: Hudson (Especialista) → Tier A'}
               </span>
               <span className="px-2 py-0.5 rounded-xl text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
                 <TrendingUp className="w-3.5 h-3.5" />
-                Mauga (+25 Armadura = 150) → Tier B
+                {language === 'en' ? 'Mauga / Sigma / Zarya → Tier S' : 'Mauga / Sigma / Zarya → Tier S'}
               </span>
               <span className="px-2 py-0.5 rounded-xl text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
                 <TrendingUp className="w-3.5 h-3.5" />
-                Reaper (+25 HP) → Tier A
+                {language === 'en' ? 'Cassidy / Sojourn / Torbjörn → Tier S' : 'Cassidy / Sojourn / Torbjörn → Tier S'}
               </span>
               <span className="px-2 py-0.5 rounded-xl text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
                 <TrendingUp className="w-3.5 h-3.5" />
-                Illari (Pilón & Recarga solar) → Tier A
+                {language === 'en' ? 'Kiriko / Juno / Ana → Tier S' : 'Kiriko / Juno / Ana → Tier S'}
               </span>
             </div>
 
@@ -208,19 +145,19 @@ export const MetaView: React.FC<MetaViewProps> = ({ language = 'es', theme = 'da
             <div className="flex items-center gap-1.5 flex-wrap">
               <span className="px-2 py-0.5 rounded-xl text-[11px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/30 flex items-center gap-1">
                 <TrendingDown className="w-3.5 h-3.5" />
-                Doctrine (Cooldowns & Infuse) → Tier A
+                {language === 'en' ? 'Junker Queen (Carnage 9s) → Tier B' : 'Junker Queen (Matanza 9s) → Tier B'}
               </span>
               <span className="px-2 py-0.5 rounded-xl text-[11px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/30 flex items-center gap-1">
                 <TrendingDown className="w-3.5 h-3.5" />
-                Genji (Desvío 1.5s)
+                {language === 'en' ? 'D.Va (Boosters Perk & 6v6) → Tier B' : 'D.Va (Perk Propulsores & 6v6) → Tier B'}
               </span>
               <span className="px-2 py-0.5 rounded-xl text-[11px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/30 flex items-center gap-1">
                 <TrendingDown className="w-3.5 h-3.5" />
-                Ana (Granada 60 dmg)
+                {language === 'en' ? 'Doomfist / Hazard (Damage & Reload)' : 'Doomfist / Hazard (Daño y Recarga)'}
               </span>
               <span className="px-2 py-0.5 rounded-xl text-[11px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/30 flex items-center gap-1">
                 <TrendingDown className="w-3.5 h-3.5" />
-                Jetpack Cat (200 HP) → Tier C
+                {language === 'en' ? 'Global Knockback Nerfs (39 Heroes)' : 'Reducción Global de Knockbacks (39 Héroes)'}
               </span>
             </div>
           </div>

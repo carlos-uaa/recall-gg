@@ -16,7 +16,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 2,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/df5a5532862d9292634fb3dc0e51a4705aa601de65e5e815513ccc663d84de56.png',
     description: 'Tanque móvil con propulsores, micro misiles y Matriz de Defensa para anular proyectiles y ultimates.',
-    tier: 'A',
+    tier: 'B',
     counterAdvice: "D.Va sufre contra rayos, láseres y stuns que no puede parar. Mantente a distancia, bupéala cuando puedas y aprovéchate cuando no le quede Matriz.",
     perks: [
           "Superconejito",
@@ -548,7 +548,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 2,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/46a10db3aa908c590ddc4e7606376a88143d1f1306ecfbea043263040f9529a5.png',
     description: 'Científico gorila genéticamente modificado, maestro del salto propulsado y cañón tesla para desarticular francotiradores y apoyos.',
-    tier: 'S',
+    tier: 'A',
     counterAdvice: "Contra Winston es importante tener el timing de sus saltos: si salta demasiado lejos, hay que castigarle. Su burbuja es difícil de destruir, por lo que muchas veces es mejor entrar dentro de ella e intentar matarlo.",
     perks: [
           "Carga eléctrica",
@@ -1019,7 +1019,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 2,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/ddef7c9fb8ce4256e8508196b486f81950efe7aaa6cf27fec4668beb4cd15774.png',
     description: 'Líder de Null Sector con modo Ómnico táctico a distancia y forma Némesis para golpear a través de escudos.',
-    tier: 'B',
+    tier: 'A',
     counterAdvice: "No intentes destruir el escudo de Ramattra: juega alrededor de él. Cuando esté en forma Némesis, intenta pararlo y alejarte de sus puños. Cuando esté bloqueando, intenta stunearle para que deje de bloquear.",
     perks: [
           "Forma implacable",
@@ -1179,7 +1179,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 1,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/551fbe070c16fdfcc17f7f1de63af22c53e7d2f1340fc2f3172441504527bc4e.png',
     description: 'Caballero con escudo de barrera masivo y martillo propulsado; el pilar clásico del juego de avance cuerpo a cuerpo.',
-    tier: 'C',
+    tier: 'A',
     counterAdvice: "Contra Reinhardt tienes dos opciones: ignorarlo o destruirle el escudo. Busca ángulos donde no esté protegiendo con el escudo y haz daño a su backline. Si quieres destruir su escudo, héroes como Bastion o Sierra le hacen mucho daño. También puedes jugar héroes que ignoran su escudo, como Ramattra, o que le hacen la vida imposible, como Orisa.",
     perks: [
           "Fuego del cruzado",
@@ -1366,7 +1366,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 2,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/a4c032fa466c9a6d9c6974747635d7ef910027f91cd58892af0c899db565f92d.png',
     description: 'Astrofísico brillante con control de la gravedad, barrera móvil reposicionable y absorción de proyectiles.',
-    tier: 'B',
+    tier: 'S',
     counterAdvice: "Sigma es vulnerable después de utilizar su habilidad de absorción. Baitéale constantemente: después de que la use, ese es el momento.",
     perks: [
           "Ciclo cinético",
@@ -1703,7 +1703,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 2,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/06eeecb359f311f43a8f5121d4f9f3a93c565d70b30e94ef543c05596c9a39dc.png',
     description: 'Luchadora agresiva que inflige sangrado y se cura a través de las heridas de sus enemigos. Muy potenciada en el parche mid-season con +50 HP y Carnicería a 7s.',
-    tier: 'A',
+    tier: 'B',
     counterAdvice: "Con su buff de +50 HP de base y Carnicería en 7s, Junker Queen tiene un aguante y presencia temible en melé. Mantén la distancia con héroes de largo alcance (Ashe, Pharah, Echo) y córtale la autocuración con granada biótica de Ana.",
     perks: [
           "Carga desenfrenada",
@@ -1889,7 +1889,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 1,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/33d39bb439c08975197fc52eff4874716839711b5356c4fdc174f9c24bac1d0e.png',
     description: 'Tanque colosal con ametralladoras gemelas que incendian y asestan golpes críticos, con robo de vida en área y 150 de armadura base.',
-    tier: 'B',
+    tier: 'S',
     counterAdvice: "Con su armadura incrementada a 150, Mauga resiste mucho mejor el fuego concentrado. La clave para neutralizarlo sigue siendo forzar su Sobrecarga cardíaca y castigarlo con daño de rayos (Zarya, Symmetra) o anti-heal de Ana cuando termine la carga.",
     perks: [
           "Bandolera cinética",
@@ -2033,7 +2033,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 1,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/a73958a28551f5254f3ab3f97c5f5f8d698a95c0b6a515d1a2b1caac169205a6.png',
     description: 'Ancla inamovible con Fortificación inmune a CC, lanza de jabalina y giro de lanza defensivo.',
-    tier: 'B',
+    tier: 'A',
     counterAdvice: "Orisa es muy difícil de matar: muchas veces es mejor hacer focus a sus supports antes que a ella. Pero si tienes que matarla, lleva la cuenta de sus habilidades: cuando gaste la forma dorada, ese es el momento.",
     perks: [
           "Protocolo de defensa",
@@ -2349,7 +2349,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 2,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/9b6f63cc66ddf9d5e0862173c733cc0d2e574c5c89357798d91b93b2f95a7080.png',
     description: 'Una de las mujeres más fuertes del mundo; absorbe daño con sus burbujas de partículas para potenciar su rayo letal.',
-    tier: 'B',
+    tier: 'S',
     counterAdvice: "Vigila bien a quién le pone las burbujas Zarya y cuenta siempre cuántas ha utilizado: si sabes que solo le queda una y la ha usado en ella misma, muchas veces es mejor rompérsela e intentar matarla. Zarya no tiene apenas movilidad, así que si se pasa de frenada puedes castigarla mucho.",
     perks: [
           "Saltos y más saltos",
@@ -2488,7 +2488,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 2,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/4076bbaa2eb52a0bfe612434071e56e7702d5454473dbbea2f9e392a9d997a94.png',
     description: 'Líder de la banda Deadlock armada con rifle de palanca Viper, dinamita detonable y su fiel secuaz B.O.B.',
-    tier: 'C',
+    tier: 'A',
     counterAdvice: "Contra Ashe, recorta las distancias y aprovecha para dispararle a la cabeza cuando está apuntando, ya que es más vulnerable.",
     perks: [
           "Detonador a distancia",
@@ -2642,7 +2642,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 2,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/9240cd64cc8ef58df9acbf55204ab1b5d8578f743fda5931f0dbccbd75ab841b.png',
     description: 'Pistolero justiciero con revólver Pacifista, granada magnética que anula habilidades de movimiento y tiro certero.',
-    tier: 'A',
+    tier: 'S',
     counterAdvice: "Intenta jugar siempre donde la granada de Cassidy no tenga efecto. Cassidy sufre en las distancias largas: si juegas aéreos, hazlo de lejos; si juegas snipers, aléjate también; y si juegas flankers, cuidado con la granada.",
     perks: [
           "Bang, bang",
@@ -2668,7 +2668,8 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "vendetta",
                 "venture",
                 "winston",
-                "wrecking-ball"
+                "wrecking-ball",
+                "hudson"
           ],
           "weakAgainst": [
                 "ana",
@@ -2690,7 +2691,8 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "tracer",
                 "vendetta",
                 "venture",
-                "wrecking-ball"
+                "wrecking-ball",
+                "hudson"
           ],
           "hardWeakAgainst": [
                 "sigma",
@@ -2764,6 +2766,10 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "wrecking-ball": {
                       "hard": true,
                       "motivo": "Cassidy tiene con qué frenar a Wrecking Ball cuando se le tira encima"
+                },
+                "hudson": {
+                      "hard": true,
+                      "motivo": "Granada magnética frena en seco el Gancho de impulso y Refriega de Hudson, dejándolo sin escape"
                 }
           },
           "weakDetails": {
@@ -3080,7 +3086,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 3,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/82b8c1b8765dcb9a0ba16e343c3516bf324c771ac81e9878473280216e70a889.png',
     description: 'Comandante cibernética con cañón de riel de precisión alimentado por energía, disparo disruptor y deslizamiento potente.',
-    tier: 'A',
+    tier: 'S',
     counterAdvice: "Contra Sojourn, vigila mucho el resplandor cuando tiene el tiro cargado. Cuenta también sus dashes: al principio de la partida tendrá uno, y si la partida está más avanzada, tendrá dos.",
     perks: [
           "Sobrecarga",
@@ -3320,7 +3326,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 1,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/c93b5f0a528c40473188f77cc2a267aee7d5b6cf5c9e104105d634b4388674e2.png',
     description: 'Super-soldado vigilante con rifle de pulsos, cohetes Helix de impacto, sprint táctico infinito y campo biótico curativo.',
-    tier: 'B',
+    tier: 'A',
     counterAdvice: "Entre su curación y su arma, Soldado a larga distancia es bastante bueno: intenta recortar espacios con él. Si te lo encuentras de cerca, es muy fácil acabar con él.",
     perks: [
           "Propulsión de hélices",
@@ -3501,7 +3507,8 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "vendetta",
                 "venture",
                 "winston",
-                "wrecking-ball"
+                "wrecking-ball",
+                "hudson"
           ],
           "hardStrongAgainst": [
                 "cassidy",
@@ -3520,7 +3527,8 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "shion",
                 "tracer",
                 "winston",
-                "wrecking-ball"
+                "wrecking-ball",
+                "hudson"
           ],
           "strongDetails": {
                 "ana": {
@@ -3656,6 +3664,10 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "wrecking-ball": {
                       "hard": true,
                       "motivo": "Sin cabeza crítica en modo bola, llega a toda velocidad y elimina a Widowmaker"
+                },
+                "hudson": {
+                      "hard": true,
+                      "motivo": "Gancho de impulso alcanza su altura al instante y Cortina de humo anula sus líneas de tiro"
                 }
           }
     },
@@ -4080,7 +4092,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 1,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/dc6ff07ac790c00dc95a40882449617bb6e0e38906b353a630cffe0c815270a9.png',
     description: 'Espectro ejecutor con escopetas Hellfire gemelas, robo de vida pasivo, forma fantasmal invulnerable y +25 de salud extra tras el parche mid-season.',
-    tier: 'A',
+    tier: 'B',
     counterAdvice: "Con sus +25 HP adicionales, Reaper gana duelos a quemarropa con mucha mayor facilidad. Mantente fuera de su rango de escopetas con héroes móviles o de poke (Cassidy, Ashe, Pharah) y no persigas su Paso fantasmal a ciegas.",
     perks: [
           "Siega de almas",
@@ -4835,7 +4847,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 2,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/dcab9123f5f55df22e54d4e797de43c71b917e0149dd059a7fd6136f48464cd0.png',
     description: 'Arqueólogue intrépide con excavador inteligente que dispara cargas sísmicas, se sumerge bajo tierra y embiste.',
-    tier: 'C',
+    tier: 'A',
     counterAdvice: "Contra Venture, fíjate muy bien en cuándo va a salir del suelo: en ese momento no podrá volver a meterse hasta dentro de un rato, y es el momento de hacerle focus.",
     perks: [
           "Excavación profunda",
@@ -5487,7 +5499,8 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "hazard",
                 "junker-queen",
                 "reinhardt",
-                "sigma"
+                "sigma",
+                "hudson"
           ],
           "weakAgainst": [
                 "ashe",
@@ -5505,7 +5518,8 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "wuyang"
           ],
           "hardStrongAgainst": [
-                "reinhardt"
+                "reinhardt",
+                "hudson"
           ],
           "hardWeakAgainst": [],
           "strongDetails": {
@@ -5532,6 +5546,10 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "sigma": {
                       "hard": false,
                       "motivo": "Mei tiene enfrentamiento favorable contra Sigma"
+                },
+                "hudson": {
+                      "hard": true,
+                      "motivo": "Ralentiza a Hudson en corta distancia y Muro de hielo corta sus ángulos de salida con gancho"
                 }
           },
           "weakDetails": {
@@ -5740,7 +5758,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 1,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/ce17118cedc29b0d2ac1e059666bed36b9531c85079b0b894bb402d12c917ba9.png',
     description: 'Maestro armero con pistola de remaches, sobrecarga con armadura y velocidad, torreta automática defensiva y lava fundida.',
-    tier: 'A',
+    tier: 'S',
     counterAdvice: "Destruye siempre la torreta de Torbjörn cuando la veas. Cuando gaste su sobrecarga, es el momento de intentar hacerle focus.",
     perks: [
           "Hora del martillo",
@@ -6092,7 +6110,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 2,
     icon: 'https://tonikiraw.com/assets/img/heroes/freja.webp',
     description: 'Tiradora aérea armada con virote automático de precisión, Corriente ascendente con planeo sostenido, Desplazamiento veloz y sanación aérea pasiva.',
-    tier: 'B',
+    tier: 'A',
     counterAdvice: "Intenta no hacer movimientos predecibles contra Freja y juega con las paredes para que no pueda dispararte los virotes. Recorta distancias para acabar con ella, ya que tiene poca vida.",
     perks: [
           "Andanada implacable",
@@ -6466,7 +6484,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 3,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/985b06beae46b7ba3ca87d1512d0fc62ca7f206ceca58ef16fc44d43a1cc84ed.png',
     description: 'Francotiradora veterana armada con rifle biótico, granada anti-curación ajustada a 60 de daño, dardo sedante y Nanoestimulante.',
-    tier: 'A',
+    tier: 'S',
     counterAdvice: "Tras el parche mid-season el daño de su granada bajó de 90 a 60, reduciendo su capacidad de burst solitario. Presiónala con flanqueadores rápidos como Tracer o Sombra, cebo su dardo sedante y oblígala a quemar la granada en autocuración.",
     perks: [
           "Anestesia local",
@@ -6501,7 +6519,8 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "tracer",
                 "venture",
                 "widowmaker",
-                "winston"
+                "winston",
+                "hudson"
           ],
           "hardStrongAgainst": [
                 "bastion",
@@ -6514,7 +6533,8 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "wrecking-ball"
           ],
           "hardWeakAgainst": [
-                "kiriko"
+                "kiriko",
+                "hudson"
           ],
           "strongDetails": {
                 "bastion": {
@@ -6614,6 +6634,10 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "winston": {
                       "hard": false,
                       "motivo": "Ana tiene poca vida y Winston llega a por él enseguida"
+                },
+                "hudson": {
+                      "hard": true,
+                      "motivo": "Paraguas blindado bloquea Dardo sedante y Granada biótica mientras Hudson acorta distancia con Gancho de impulso"
                 }
           }
     },
@@ -6634,7 +6658,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 2,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/d4e6f1ca45d9f88fa89260787397f141a6f007b14e5b26698883b6a17bab9680.png',
     description: 'Médico de combate con lanzagranadas biótico, botas exoesqueleto de gran salto, campo de inmortalidad y matriz de amplificación.',
-    tier: 'B',
+    tier: 'A',
     counterAdvice: "Con Baptiste es importante que tengas en cuenta su lámpara de inmortalidad. No gastes todos tus recursos en él sabiendo que la tiene, porque luego puede volverse en tu contra.",
     perks: [
           "Campo expandido",
@@ -6786,7 +6810,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 3,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/408603fe037e8576078eaac5eab2fb251489ced4003b11f5f522776d43d0b83d.png',
     description: 'Ninja protectora con kunais de crítico letal, talismanes curativos teledirigidos, Suzu purificador y Paso Ligero a través de paredes.',
-    tier: 'A',
+    tier: 'S',
     counterAdvice: "Kiriko tiene dos habilidades de supervivencia, el Suzu y el teletransporte. Cuando sepas que tiene el teletransporte, juega teniendo en cuenta hacia dónde puede irse. Si ves que gasta el Suzu, es el momento de atacar.",
     perks: [
           "Atención de urgencia",
@@ -7454,7 +7478,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 2,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/040bb13f5123ab93faad2f95627ba184608aef4b2469a4d3003859c7087df044.png',
     description: 'DJ revolucionario que patrocina la velocidad del equipo con música y patinaje sobre muros; el corazón del juego Brawl y Rush.',
-    tier: 'B',
+    tier: 'A',
     counterAdvice: "Lúcio parece muy rápido, pero realmente tiene poca vida. Dispárale cuando lo veas y forzarás que utilice su amplificador.",
     perks: [
           "Trotaondas sonoras",
@@ -7576,7 +7600,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 2,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/47727b02a16e3bd7b2447d86ae1edf11587bc320b2aecb4f2f16a7ca4ad4e8a0.png',
     description: 'Hacker de apoyo táctico con Hotfix para regenerar aliados y hackear recursos, Cyberspace para debilitar y curar en zona, Translocalizador y EMP masivo.',
-    tier: 'S',
+    tier: 'A',
     counterAdvice: "Si detectas a Sombra, intenta seguir disparándole: así no podrá volver a meterse en invisible. Juega en un rango en el que, con su Ciberespacio, tenga que elegir entre afectarte a ti o solo a ella.",
     perks: [
           "Hackeo vital",
@@ -7594,7 +7618,8 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "sojourn",
                 "symmetra",
                 "widowmaker",
-                "wrecking-ball"
+                "wrecking-ball",
+                "hudson"
           ],
           "weakAgainst": [
                 "anran",
@@ -7611,7 +7636,8 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "doomfist",
                 "roadhog",
                 "sigma",
-                "wrecking-ball"
+                "wrecking-ball",
+                "hudson"
           ],
           "hardWeakAgainst": [],
           "strongDetails": {
@@ -7650,6 +7676,10 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "wrecking-ball": {
                       "hard": true,
                       "motivo": "Desactiva Bola arrolladora y destruye Campo de minas al instante con PEM"
+                },
+                "hudson": {
+                      "hard": true,
+                      "motivo": "Hackeo le impide abrir Paraguas blindado o usar Gancho de impulso, dejándolo vulnerable"
                 }
           },
           "weakDetails": {
@@ -7850,7 +7880,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 2,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/7d1546b1541a8afc39353f9337a408d6275a141b0432b7e560ef61579996b0fc.png',
     description: 'Monje ómnico que debilita enemigos con el Orbe de la Discordia aumentando el daño recibido, cura con armonía y trasciende el plano.',
-    tier: 'C',
+    tier: 'A',
     counterAdvice: "Flanquear a Zenyatta siempre es la mejor opción. Estate muy pendiente: si te pone el Discord, quédate detrás de una pared durante 3 segundos y luego podrás salir cómodamente y pelear contra él.",
     perks: [
           "Reparación discordante",
@@ -7885,7 +7915,8 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "venture",
                 "widowmaker",
                 "winston",
-                "wrecking-ball"
+                "wrecking-ball",
+                "hudson"
           ],
           "hardStrongAgainst": [
                 "mauga",
@@ -7894,7 +7925,8 @@ export const OVERWATCH_HEROES: Hero[] = [
           "hardWeakAgainst": [
                 "doomfist",
                 "winston",
-                "wrecking-ball"
+                "wrecking-ball",
+                "hudson"
           ],
           "strongDetails": {
                 "bastion": {
@@ -7994,6 +8026,10 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "wrecking-ball": {
                       "hard": true,
                       "motivo": "Zenyatta tiene poca vida y Wrecking Ball llega a por él enseguida"
+                },
+                "hudson": {
+                      "hard": true,
+                      "motivo": "Sin movilidad para escapar de Refriega y muy vulnerable a las ráfagas de Interrogadora"
                 }
           }
     },
@@ -8031,7 +8067,8 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "junker-queen",
                 "shion",
                 "tracer",
-                "wrecking-ball"
+                "wrecking-ball",
+                "hudson"
           ],
           "weakAgainst": [
                 "bastion",
@@ -8089,6 +8126,10 @@ export const OVERWATCH_HEROES: Hero[] = [
                 "wrecking-ball": {
                       "hard": true,
                       "motivo": "Brigitte tiene enfrentamiento favorable contra Wrecking Ball"
+                },
+                "hudson": {
+                      "hard": false,
+                      "motivo": "Golpe de escudo y Azote fustigador interrumpen su entrada de Refriega sobre la retaguardia"
                 }
           },
           "weakDetails": {
@@ -8426,7 +8467,7 @@ export const OVERWATCH_HEROES: Hero[] = [
     difficulty: 2,
     icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/c0167d251e57b0aa2b1e16c37d87f0e7c77263db9dd0503d77b5f2589bf3e4a0.png',
     description: 'Exploradora espacial marciana con bláster médico de ráfagas, hiperanillo de aceleración masiva y torpedos teledirigidos.',
-    tier: 'B',
+    tier: 'S',
     counterAdvice: "Escóndete de los micromisiles de Juno: después de eso suele ser muy vulnerable al dive.",
     perks: [
           "Constantes vitales familiares",
@@ -8664,5 +8705,135 @@ export const OVERWATCH_HEROES: Hero[] = [
           }
     },
     synergies: ["pharah","echo","ashe","sojourn","soldier76","widowmaker","freja","cassidy"]
+  },
+  {
+    id: 'hudson',
+    name: 'Hudson',
+    role: 'damage',
+    gender: 'Ómnico',
+    age: 46,
+    country: 'Estados Unidos',
+    affiliation: 'Independiente',
+    releaseYear: 2026,
+    range: 'Medio',
+    style: 'dive',
+    subrole: 'Especialista',
+    difficulty: 3,
+    icon: 'https://d15f34w2p8l1cc.cloudfront.net/overwatch/d264b22e6ddd205ff85afb6711ad1c1eeaeb812a9f2b0b9a0a54d3df0db9c10e.png',
+    description: 'Detective privado ómnico de Nueva York con alta movilidad aérea por gancho, paraguas irrompible, golpe ralentizador y cortina de humo cegadora.',
+    tier: 'A',
+    counterAdvice: 'Castiga a Hudson con control de masas (granada magnética de Cassidy, Hackeo de Sombra o ralentización de Mei) cuando gaste su Gancho de impulso o Paraguas blindado.',
+    perks: [
+      'Protección antitormentas',
+      'Escucha',
+      'Recarga estática',
+      'Derribo'
+    ],
+    counters: {
+      strongAgainst: [
+        'ana',
+        'widowmaker',
+        'zenyatta',
+        'ashe',
+        'hanzo',
+        'juno',
+        'lifeweaver',
+        'mercy',
+        'freja'
+      ],
+      weakAgainst: [
+        'cassidy',
+        'mei',
+        'brigitte',
+        'sombra',
+        'reaper',
+        'torbjorn',
+        'zarya',
+        'roadhog'
+      ],
+      hardStrongAgainst: [
+        'widowmaker',
+        'zenyatta',
+        'ana'
+      ],
+      hardWeakAgainst: [
+        'cassidy',
+        'sombra',
+        'mei'
+      ],
+      strongDetails: {
+        ana: {
+          hard: true,
+          motivo: 'Paraguas blindado bloquea el Dardo sedante y la Granada biótica mientras cierra distancia con Gancho de impulso'
+        },
+        widowmaker: {
+          hard: true,
+          motivo: 'Gancho de impulso alcanza su high ground al instante y Cortina de humo anula por completo sus líneas de tiro'
+        },
+        zenyatta: {
+          hard: true,
+          motivo: 'Sin movilidad para escapar de Refriega y vulnerable a las ráfagas de Interrogadora a corta distancia'
+        },
+        ashe: {
+          hard: false,
+          motivo: 'Bloquea la Dinamita con Paraguas blindado y la presiona en alturas con Gancho de impulso'
+        },
+        hanzo: {
+          hard: false,
+          motivo: 'Absorbe flechas de tormenta con su paraguas y reduce su visibilidad en pelea con Cortina de humo'
+        },
+        juno: {
+          hard: false,
+          motivo: 'Refriega ralentiza su movilidad y Gancho de impulso la persigue fácilmente en ángulos elevados'
+        },
+        lifeweaver: {
+          hard: false,
+          motivo: 'Alcanza su Plataforma de pétalo con Gancho de impulso y presiona su poca defensa personal'
+        },
+        mercy: {
+          hard: false,
+          motivo: 'Persigue sus rotaciones aéreas con gancho y dificulta sus resurrecciones con Vigilancia y Cortina de humo'
+        },
+        freja: {
+          hard: false,
+          motivo: 'Bloquea sus flechas explosivas con Paraguas blindado y cierra distancia rápidamente'
+        }
+      },
+      weakDetails: {
+        cassidy: {
+          hard: true,
+          motivo: 'Granada magnética frena en seco su Gancho de impulso y Refriega, dejándolo expuesto en el aire'
+        },
+        sombra: {
+          hard: true,
+          motivo: 'El Hackeo le impide abrir Paraguas blindado o escapar con Gancho de impulso, condenando sus 250 HP'
+        },
+        mei: {
+          hard: true,
+          motivo: 'Su rayo criogénico atraviesa y presiona de cerca, y el Muro de hielo corta sus ángulos de escape'
+        },
+        brigitte: {
+          hard: false,
+          motivo: 'Golpe de escudo y Azote fustigador interrumpen su entrada de Refriega y protegen a los soportes'
+        },
+        reaper: {
+          hard: false,
+          motivo: 'A corta distancia las escopetas de Reaper ganan el duelo sostenido en cuanto cae Paraguas blindado'
+        },
+        torbjorn: {
+          hard: false,
+          motivo: 'La torreta lo rastrea incluso durante entradas por flanco y sobrecarga resiste sus ráfagas'
+        },
+        zarya: {
+          hard: false,
+          motivo: 'Su rayo de partículas atraviesa defensa frontal y las burbujas limpian la ralentización de Refriega'
+        },
+        roadhog: {
+          hard: false,
+          motivo: 'Garfio castiga cualquier fallo de timing en Paraguas blindado o al aterrizar del gancho'
+        }
+      }
+    },
+    synergies: ['winston', 'dva', 'doomfist', 'tracer', 'genji', 'kiriko', 'lucio', 'juno']
   }
 ];

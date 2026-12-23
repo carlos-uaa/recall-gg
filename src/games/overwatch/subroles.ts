@@ -143,7 +143,7 @@ export const OVERWATCH_SUBROLES: Record<SubroleId, SubroleMeta> = {
       'Al asegurar una eliminación o asistencia final, tu velocidad de recarga aumenta drásticamente (50% más rápida) durante varios segundos para mantener la presión de fuego en el punto.',
     englishPassiveDescription:
       'Securing an elimination or final assist dramatically accelerates reload speed (50% faster) for several seconds to maintain point pressure.',
-    heroIds: ['bastion', 'junkrat', 'mei', 'soldier76', 'symmetra', 'torbjorn', 'emre'],
+    heroIds: ['bastion', 'junkrat', 'mei', 'soldier76', 'symmetra', 'torbjorn', 'emre', 'hudson'],
   },
   tirador: {
     id: 'tirador',

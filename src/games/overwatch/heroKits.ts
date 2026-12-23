@@ -4204,5 +4204,87 @@ export const OVERWATCH_HERO_KITS: Record<string, HeroKitData> = {
       ]
     },
     "accentColor": "#f0d860"
+  },
+  "hudson": {
+    "fullPortrait": "https://blz-contentstack-images.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt47ac7332d90445b9/6b10b95ed44142d80d64e886/960_Hudson.png",
+    "hitpoints": {
+      "health": 250,
+      "armor": 0,
+      "shields": 0,
+      "total": 250
+    },
+    "weapons": [
+      {
+        "name": "Interrogadora",
+        "description": "Una pistola que dispara cuatro proyectiles láser simultáneos en cada ráfaga, ideal para presión agresiva a corta y media distancia.",
+        "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/23adc2a4562b214e02ef1049f17254bf9f96193f1ccd4cbbae0bee4e92fe6516.png"
+      }
+    ],
+    "ultimate": [
+      {
+        "name": "Cortina de humo",
+        "description": "Lanza un explosivo que sumerge al enemigo en la oscuridad y reduce severamente su visibilidad. Aumenta la velocidad de ataque y movimiento de Hudson.",
+        "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/c05b565d69c71e7947f845376b3ec1a58fdd174bd49e02d8cd24ebb8ef54b7f2.png"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Paraguas blindado",
+        "description": "Abre tu paraguas irrompible para repeler a los enemigos cercanos y bloquear el daño frontal de los ataques.",
+        "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/c9f0c51dfdea840ccfe3d6eed7f4b71d216171a99e4cb6c07ea6bbbcb2085902.png"
+      },
+      {
+        "name": "Refriega",
+        "description": "Carga hacia delante con un golpe contundente que inflige daño a los enemigos y los ralentiza.",
+        "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/5ad111b87cca7e59454837be9120a45d393cb601e06468a6a42845352405fc21.png"
+      },
+      {
+        "name": "Gancho de impulso",
+        "description": "Lanza una mano con gancho que se agarra al terreno y te impulsa dinámicamente hacia delante o hacia alturas.",
+        "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/e9a33312d310d9102726d181dd9bc485b863c82f57b953d9db9ee8a05101204e.png"
+      }
+    ],
+    "passives": [
+      {
+        "name": "Vigilancia",
+        "description": "Detecta y revela automáticamente a los enemigos que estén capturando o disputando el objetivo.",
+        "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/476805fd06715814b8efb3b2835ae9214c9aeb3e9979e6d8fa068e78773a43d7.png"
+      },
+      {
+        "name": "SUBROL: ESPECIALISTA",
+        "description": "Conseguir una eliminación aumenta drásticamente tu velocidad de recarga (+50%) durante varios segundos."
+      },
+      {
+        "name": "ROL: DAÑO",
+        "description": "Infligir daño reduce temporalmente la sanación recibida por el objetivo."
+      }
+    ],
+    "perks": {
+      "minor": [
+        {
+          "name": "Protección antitormentas",
+          "description": "La duración de Paraguas blindado aumenta 1 segundo.",
+          "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/65d68f9958be81bbcf7f9693d1ab1a6c569e1ff7661d62a16b171181fc099d47.png"
+        },
+        {
+          "name": "Escucha",
+          "description": "Los packs de salud restauran 30 de salud adicional y detectan a los enemigos que los recogen.",
+          "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/0101d3286c4d332e41a105e296d8054fc767b82989029eef4da3b5519e80777f.png"
+        }
+      ],
+      "major": [
+        {
+          "name": "Recarga estática",
+          "description": "Convierte 100 de salud en escudo. Refriega regenera 75 de escudo en 2 segundos al impactar.",
+          "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/ef0eeb9617c5520dfbf173992812b42da4868cd1e1dbcb94af593a1f22e248ba.png"
+        },
+        {
+          "name": "Derribo",
+          "description": "Las eliminaciones restablecen el tiempo de reutilización de Refriega.",
+          "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/d1e05d0d57d37796bdef25fce7329b3872e6bbe3bd9c2ca932b6d7674f808603.png"
+        }
+      ]
+    },
+    "accentColor": "#d4a359"
   }
 };

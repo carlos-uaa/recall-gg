@@ -134,7 +134,7 @@ export const TRANSLATIONS = {
     countersTitle: 'Guía de Counters & Sinergias',
     countersSubtitle: 'Selecciona cualquier personaje para ver de inmediato a quién destruye, quién lo anula y sus mejores compañeros.',
     countersBadge: 'MATRIZ DE ENFRENTAMIENTOS & COUNTERS OFICIALES',
-    countersSubtitleFull: 'Matriz 100% coherente y antisimétrica de los 54 héroes, con counters duros, motivos tácticos y consejos directos.',
+    countersSubtitleFull: 'Matriz 100% coherente y antisimétrica de los 55 héroes, con counters duros, motivos tácticos y consejos directos.',
     strongAgainst: 'Héroes a los que domina',
     weakAgainst: 'Counters que debes evitar',
     synergies: 'Mejores Compañeros de Equipo',
@@ -148,10 +148,10 @@ export const TRANSLATIONS = {
     // Meta & Tier List
     metaTitle: 'Ranking de Héroes Overwatch 2',
     metaSubtitle: 'Clasificación actualizada según torneos, partidas competitivas y efectividad global.',
-    metaBadge: 'PARCHE MID-SEASON (NOVIEMBRE 2026)',
-    metaUpdatedWithBalance: 'Actualizado con cambios de balance',
-    metaPatchTitle: 'Impacto del Parche en el Meta & Movimientos en la Tier List',
-    metaPatchDescription: 'Junker Queen y Reaper lideran el resurgir de composiciones Brawl y Rush. Illari y Mauga se benefician de mayor sustain, mientras Doctrine, Genji y Ana reciben ajustes a sus capacidades de burst individual.',
+    metaBadge: 'TEMPORADA 6: CHASING SHADOWS (DICIEMBRE 2026)',
+    metaUpdatedWithBalance: 'Actualizado con Hotfix del 18 Dic y Nuevo Héroe Hudson',
+    metaPatchTitle: 'Impacto de Temporada 6 en el Meta & Movimientos en la Tier List',
+    metaPatchDescription: 'Hudson debuta en Tier A como Especialista de alta movilidad, mientras la reducción global de micro-knockbacks fortalece a Mauga, Sigma y Zarya. Cassidy, Tracer, Sojourn y Torbjörn dominan el DPS, y Kiriko, Juno y Ana lideran el soporte tras la reversión de Junker Queen.',
 
     // Patches View
     patchesBadge: 'HISTORIAL OFICIAL DE PARCHES & CAMBIOS DE BALANCE',
@@ -354,7 +354,7 @@ export const TRANSLATIONS = {
     countersTitle: 'Counter & Synergy Guide',
     countersSubtitle: 'Select any hero to instantly see who they counter, who counters them, and their best teammates.',
     countersBadge: 'OFFICIAL MATCHUP & COUNTER MATRIX',
-    countersSubtitleFull: '100% consistent and anti-symmetric matrix for all 54 heroes, with hard counters, tactical reasoning, and direct tips.',
+    countersSubtitleFull: '100% consistent and anti-symmetric matrix for all 55 heroes, with hard counters, tactical reasoning, and direct tips.',
     strongAgainst: 'Heroes they counter',
     weakAgainst: 'Counters to avoid',
     synergies: 'Best Teammates',
@@ -368,10 +368,10 @@ export const TRANSLATIONS = {
     // Meta & Tier List
     metaTitle: 'Overwatch 2 Hero Rankings',
     metaSubtitle: 'Rankings updated based on tournaments, competitive matches, and global effectiveness.',
-    metaBadge: 'MID-SEASON PATCH (NOVEMBER 2026)',
-    metaUpdatedWithBalance: 'Updated with balance changes',
-    metaPatchTitle: 'Patch Impact on the Meta & Tier List Movements',
-    metaPatchDescription: 'Junker Queen and Reaper lead the surge of Brawl and Rush compositions. Illari and Mauga benefit from increased sustain, while Doctrine, Genji, and Ana receive burst capability adjustments.',
+    metaBadge: 'SEASON 6: CHASING SHADOWS (DECEMBER 2026)',
+    metaUpdatedWithBalance: 'Updated with Dec 18 Hotfix & New Hero Hudson',
+    metaPatchTitle: 'Season 6 Impact on the Meta & Tier List Movements',
+    metaPatchDescription: 'Hudson debuts in A-Tier as a high-mobility Specialist, while global knockback reductions elevate Mauga, Sigma, and Zarya. Cassidy, Tracer, Sojourn, and Torbjörn headline DPS, and Kiriko, Juno, and Ana lead Support following Junker Queen’s Carnage revert.',
 
     // Patches View
     patchesBadge: 'OFFICIAL PATCH HISTORY & BALANCE CHANGES',

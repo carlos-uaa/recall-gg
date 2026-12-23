@@ -1418,6 +1418,32 @@ export const HERO_PERKS_METADATA: Record<string, HeroPerkMetaGroup> = {
         "proReason": "Orbe de discordia amplificado sobre objetivos aislados para garantizar eliminaciones instantáneas con focus de equipo."
       }
     ]
+  },
+  "hudson": {
+    "minor": [
+      {
+        "pickRate": 68,
+        "proPick": true,
+        "proReason": "Ese segundo extra en Paraguas blindado permite absorber combos enteros de ráfaga y asegurar el escape con Gancho de impulso en duelos de alto nivel."
+      },
+      {
+        "pickRate": 32,
+        "proPick": false,
+        "proReason": "Útil en mapas con muchos botiquines cerrados para rastrear flanqueadores enemigos."
+      }
+    ],
+    "major": [
+      {
+        "pickRate": 54,
+        "proPick": true,
+        "proReason": "En competitivo y OWCS, convertir 100 HP en escudo + regenerar 75 de escudo con Refriega transforma a Hudson en un duelista casi imposible de tradear."
+      },
+      {
+        "pickRate": 46,
+        "proPick": false,
+        "proReason": "Muy explosivo para encadenar eliminaciones en snowball durante peleas caóticas en ladder."
+      }
+    ]
   }
 };
 
