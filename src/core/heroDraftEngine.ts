@@ -1,7 +1,8 @@
-import type { Hero, RankInfo, RankTier } from '../types/game';
+import type { Hero, HeroPerkItem, RankInfo, RankTier } from '../types/game';
 import type { Language } from '../utils/i18n';
 import { OVERWATCH_HEROES } from '../games/overwatch/heroes';
 import { OVERWATCH_HERO_KITS } from '../games/overwatch/heroKits';
+import { getEnrichedHeroPerks } from '../games/overwatch/heroPerksMeta';
 import { getRankInfo } from '../games/overwatch/ranks';
 import {
   getSubroleForHero,
@@ -13,11 +14,11 @@ import {
 export type DraftSlotId =
   | 'role-subrole'
   | 'health'
+  | 'hitbox'
   | 'weapon'
   | 'ability1'
   | 'ability2'
-  | 'ultimate'
-  | 'perk';
+  | 'ultimate';
 
 export interface DraftSlotMeta {
   id: DraftSlotId;
@@ -50,6 +51,16 @@ export const DRAFT_SLOTS: DraftSlotMeta[] = [
     hintEs: 'Tu barra total de vida, armadura y escudo',
     hintEn: 'Your total HP, armor & shields pool',
     emoji: '❤️',
+  },
+  {
+    id: 'hitbox',
+    labelEs: 'Tamaño / Hitbox',
+    labelEn: 'Body Size / Hitbox',
+    shortEs: 'Hitbox',
+    shortEn: 'Hitbox',
+    hintEs: 'Qué tan difícil (o fácil) es acertarte disparos',
+    hintEn: 'How hard (or easy) you are to hit',
+    emoji: '📏',
   },
   {
     id: 'weapon',
@@ -91,17 +102,18 @@ export const DRAFT_SLOTS: DraftSlotMeta[] = [
     hintEn: 'Your game-changing teamfight ability',
     emoji: '💥',
   },
-  {
-    id: 'perk',
-    labelEs: 'Perk Mayor',
-    labelEn: 'Major Perk',
-    shortEs: 'Perk Nv. 3',
-    shortEn: 'Lv. 3 Perk',
-    hintEs: 'Mejora de nivel 3 heredada del héroe',
-    hintEn: 'Level 3 upgrade inherited from this hero',
-    emoji: '🌟',
-  },
 ];
+
+export type HitboxSize = 'tiny' | 'compact' | 'standard' | 'large' | 'colossal';
+
+export interface HitboxInfo {
+  size: HitboxSize;
+  labelEs: string;
+  labelEn: string;
+  descEs: string;
+  descEn: string;
+  score: number; // 2 to 10 (smaller = harder to hit = higher score)
+}
 
 export interface DraftSlotTrait {
   slotId: DraftSlotId;
@@ -111,6 +123,17 @@ export interface DraftSlotTrait {
   icon?: string;
   numericValue?: number;
   accentColor?: string;
+}
+
+export interface DraftPerkOption {
+  id: string;
+  hero: Hero;
+  sourceSlotId: 'weapon' | 'ability1' | 'ability2' | 'ultimate';
+  sourceSlotLabelEs: string;
+  sourceSlotLabelEn: string;
+  sourceTraitName: string;
+  perk: HeroPerkItem;
+  isProPick: boolean;
 }
 
 export interface SynergyFactor {
@@ -124,10 +147,12 @@ export interface DraftEvaluation {
   totalScore: number; // 0 to 100
   baseScore: number;
   synergyDelta: number;
+  perkBonus: number;
   rank: RankInfo;
   archetypeTitle: string;
   archetypeSubtitle: string;
   slotScores: Record<DraftSlotId, number>;
+  selectedPerk: DraftPerkOption;
   factors: SynergyFactor[];
   shareText: string;
 }
@@ -146,7 +171,7 @@ function createSeededRandom(seed: number) {
 
 function getDateSeed(): number {
   const today = new Date();
-  const str = `recall-hero-draft-${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
+  const str = `recall-hero-draft-v2-${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
   let hash = 2166136261;
   for (let i = 0; i < str.length; i++) {
     hash ^= str.charCodeAt(i);
@@ -174,6 +199,80 @@ export function getRoleLabel(role: Hero['role'], lang: Language): string {
   if (role === 'tank') return lang === 'en' ? 'Tank' : 'Tanque';
   if (role === 'damage') return 'DPS';
   return lang === 'en' ? 'Support' : 'Apoyo';
+}
+
+// Accurate Overwatch 2 Hitbox classification
+const TINY_HITBOX = new Set(['tracer', 'kiriko', 'juno', 'jetpack-cat', 'sombra', 'mercy', 'widowmaker', 'anran']);
+const COMPACT_HITBOX = new Set([
+  'ana', 'ashe', 'echo', 'freja', 'genji', 'illari', 'lucio', 'moira', 'pharah',
+  'shion', 'sierra', 'sojourn', 'symmetra', 'vendetta', 'venture', 'wuyang', 'mizuki', 'doctrine',
+]);
+const LARGE_HITBOX = new Set([
+  'bastion', 'torbjorn', 'reaper', 'mei', 'lifeweaver', 'junker-queen', 'zarya', 'doomfist', 'ramattra', 'dmon',
+]);
+const COLOSSAL_HITBOX = new Set([
+  'reinhardt', 'roadhog', 'mauga', 'winston', 'dva', 'orisa', 'sigma', 'wrecking-ball', 'hazard', 'domina',
+]);
+
+export function getHitboxForHero(hero: Hero): HitboxInfo {
+  if (TINY_HITBOX.has(hero.id)) {
+    return {
+      size: 'tiny',
+      labelEs: 'Hitbox Diminuta',
+      labelEn: 'Tiny Hitbox',
+      descEs: 'Súper estrecha y escurridiza; dificilísima de golpear en duelos.',
+      descEn: 'Ultra-slim and elusive; extremely hard to hit in duels.',
+      score: 10,
+    };
+  }
+  if (COMPACT_HITBOX.has(hero.id)) {
+    return {
+      size: 'compact',
+      labelEs: 'Hitbox Compacta',
+      labelEn: 'Compact Hitbox',
+      descEs: 'Perfil ágil y delgado que esquiva fuego concentrado con facilidad.',
+      descEn: 'Agile slim profile that evades spam fire effectively.',
+      score: 8,
+    };
+  }
+  if (COLOSSAL_HITBOX.has(hero.id) || hero.role === 'tank') {
+    if (LARGE_HITBOX.has(hero.id)) {
+      return {
+        size: 'large',
+        labelEs: 'Hitbox Grande',
+        labelEn: 'Large Hitbox',
+        descEs: 'Voluminosa y fácil de rastrear a media distancia.',
+        descEn: 'Bulky frame that is easy to track at mid range.',
+        score: 4,
+      };
+    }
+    return {
+      size: 'colossal',
+      labelEs: 'Hitbox Colosal',
+      labelEn: 'Colossal Hitbox',
+      descEs: 'Tamaño de tanque pesado: imán absoluto de disparos y escopetas.',
+      descEn: 'Heavy tank silhouette: absolute magnet for shots and pellets.',
+      score: 2,
+    };
+  }
+  if (LARGE_HITBOX.has(hero.id)) {
+    return {
+      size: 'large',
+      labelEs: 'Hitbox Grande',
+      labelEn: 'Large Hitbox',
+      descEs: 'Más ancha que el promedio, vulnerable a daño de dispersión.',
+      descEn: 'Wider than average, vulnerable to spread damage.',
+      score: 4,
+    };
+  }
+  return {
+    size: 'standard',
+    labelEs: 'Hitbox Estándar',
+    labelEn: 'Standard Hitbox',
+    descEs: 'Proporciones equilibradas de héroe humanoide estándar.',
+    descEn: 'Balanced standard humanoid hero proportions.',
+    score: 6,
+  };
 }
 
 /**
@@ -215,6 +314,19 @@ export function getSlotTraitForHero(
         subtitle: parts.join(' + '),
         icon: hero.icon,
         numericValue: hp.total,
+        accentColor,
+      };
+    }
+
+    case 'hitbox': {
+      const hb = getHitboxForHero(hero);
+      return {
+        slotId,
+        hero,
+        title: lang === 'en' ? hb.labelEn : hb.labelEs,
+        subtitle: lang === 'en' ? hb.descEn : hb.descEs,
+        icon: hero.icon,
+        numericValue: hb.score,
         accentColor,
       };
     }
@@ -266,19 +378,62 @@ export function getSlotTraitForHero(
         accentColor,
       };
     }
-
-    case 'perk': {
-      const majorPerk = kit?.perks?.major?.[0] || kit?.perks?.minor?.[0];
-      return {
-        slotId,
-        hero,
-        title: majorPerk?.name || hero.perks?.[0] || 'Perk',
-        subtitle: majorPerk?.description || hero.description,
-        icon: majorPerk?.icon || hero.icon,
-        accentColor,
-      };
-    }
   }
+}
+
+/**
+ * Generates contextual Major Perk choices ONLY from the heroes whose
+ * Weapon, Ability 1, Ability 2, or Ultimate the player actually drafted!
+ * Prefers perks whose description explicitly matches the drafted ability/weapon/ult.
+ */
+export function getEligibleMajorPerksForDraft(
+  picks: Record<DraftSlotId, Hero>,
+  lang: Language = 'es'
+): DraftPerkOption[] {
+  const sources: Array<{
+    slotId: 'weapon' | 'ability1' | 'ability2' | 'ultimate';
+    labelEs: string;
+    labelEn: string;
+  }> = [
+    { slotId: 'weapon', labelEs: 'Arma Principal', labelEn: 'Primary Weapon' },
+    { slotId: 'ability1', labelEs: 'Habilidad 1', labelEn: 'Ability 1' },
+    { slotId: 'ability2', labelEs: 'Habilidad 2', labelEn: 'Ability 2' },
+    { slotId: 'ultimate', labelEs: 'Definitiva', labelEn: 'Ultimate' },
+  ];
+
+  const options: DraftPerkOption[] = [];
+
+  for (const src of sources) {
+    const hero = picks[src.slotId];
+    const kit = OVERWATCH_HERO_KITS[hero.id];
+    if (!kit) continue;
+
+    const enriched = getEnrichedHeroPerks(hero.id, kit.perks);
+    const majorPool = enriched.major.length > 0 ? enriched.major : enriched.minor;
+    if (majorPool.length === 0) continue;
+
+    const trait = getSlotTraitForHero(hero, src.slotId, lang);
+    const traitKeyword = trait.title.toLowerCase().split(' ')[0];
+
+    // Prefer a Major Perk that explicitly references the drafted ability/weapon/ult, otherwise prefer proPick, else first major perk
+    const matchedPerk =
+      majorPool.find(p => traitKeyword.length >= 4 && p.description.toLowerCase().includes(traitKeyword)) ||
+      majorPool.find(p => p.proPick) ||
+      majorPool[0];
+
+    options.push({
+      id: `${src.slotId}-${hero.id}-${matchedPerk.name}`,
+      hero,
+      sourceSlotId: src.slotId,
+      sourceSlotLabelEs: src.labelEs,
+      sourceSlotLabelEn: src.labelEn,
+      sourceTraitName: trait.title,
+      perk: matchedPerk,
+      isProPick: Boolean(matchedPerk.proPick),
+    });
+  }
+
+  return options;
 }
 
 // Curated tactical sets for smarter synergy evaluation
@@ -319,34 +474,33 @@ function scoreToRankTier(score: number): RankTier {
 }
 
 /**
- * Evaluates a completed 7-slot Hero Draft with individual scores,
- * Role+Subrole synergies, anti-synergies, OW2 rank emblem, and archetype title.
+ * Evaluates a completed 7-slot Hero Draft + chosen Level-3 Major Perk
  */
 export function evaluateHeroDraft(
   picks: Record<DraftSlotId, Hero>,
+  selectedPerk: DraftPerkOption,
   lang: Language = 'es'
 ): DraftEvaluation {
   const isEn = lang === 'en';
   const roleHero = picks['role-subrole'];
   const healthHero = picks.health;
+  const hitboxHero = picks.hitbox;
   const weaponHero = picks.weapon;
   const ab1Hero = picks.ability1;
   const ab2Hero = picks.ability2;
   const ultHero = picks.ultimate;
-  const perkHero = picks.perk;
 
   const chosenRole = roleHero.role;
   const chosenSubrole = getSubroleForHero(roleHero.id);
   const hpData = OVERWATCH_HERO_KITS[healthHero.id]?.hitpoints || { health: 250, armor: 0, shields: 0, total: 250 };
   const totalHp = hpData.total;
   const effectiveHp = hpData.health + hpData.armor * 1.2 + hpData.shields * 1.05;
+  const hitboxInfo = getHitboxForHero(hitboxHero);
 
-  // 1. Base Slot Scores (each ~0-10 pts, total ~70 pts max)
+  // 1. Base Slot Scores (each ~2-10 pts, total ~70 pts max)
   const roleSubroleScore = Math.min(10, Math.round(tierToBasePoints(roleHero.tier)));
-
-  // Health score scaled from 175 HP (~3 pts) up to 650+ HP (10 pts)
   const healthScore = Math.max(2, Math.min(10, Math.round(((effectiveHp - 140) / 540) * 8 + 2)));
-
+  const hitboxScore = hitboxInfo.score;
   const weaponScore = Math.min(
     10,
     Math.round(tierToBasePoints(weaponHero.tier) + (weaponHero.role === 'damage' ? 0.8 : 0))
@@ -363,64 +517,98 @@ export function evaluateHeroDraft(
     10,
     Math.round(tierToBasePoints(ultHero.tier) + (ELITE_ULTIMATE_HEROES.has(ultHero.id) ? 1.2 : 0))
   );
-  const perkScore = Math.min(10, Math.round(tierToBasePoints(perkHero.tier)));
 
   const slotScores: Record<DraftSlotId, number> = {
     'role-subrole': roleSubroleScore,
     health: healthScore,
+    hitbox: hitboxScore,
     weapon: weaponScore,
     ability1: ab1Score,
     ability2: ab2Score,
     ultimate: ultScore,
-    perk: perkScore,
   };
 
-  const baseScore = Object.values(slotScores).reduce((sum, v) => sum + v, 0); // max ~70
+  const baseScore = Object.values(slotScores).reduce((sum, v) => sum + v, 0);
 
-  // 2. Synergies & Anti-Synergies (Role + Subrole driven!)
+  // Perk Bonus (2 to 6 pts depending on Pro Pick + kit synergy)
+  const perkBonus = selectedPerk.isProPick ? 5 : 3;
+
+  // 2. Synergies & Anti-Synergies (Role + Subrole + Hitbox + Perk driven!)
   const factors: SynergyFactor[] = [];
 
-  // A. Role vs Health Pool
+  // A. Hitbox vs Health Pool (HILARIOUS & BROKEN COMBOS!)
+  if ((hitboxInfo.size === 'tiny' || hitboxInfo.size === 'compact') && totalHp >= 475) {
+    factors.push({
+      type: 'synergy',
+      points: 11,
+      title: isEn ? 'Illegal Ant-Man Tank' : 'Tanque Hormiga Ilegal',
+      description: isEn
+        ? `${totalHp} HP from ${healthHero.name} packed inside ${hitboxHero.name}'s ${hitboxInfo.labelEn.toLowerCase()}! Literally impossible to kill.`
+        : `¡${totalHp} HP de ${healthHero.name} metidos en la ${hitboxInfo.labelEs.toLowerCase()} de ${hitboxHero.name}! Imposible de bajar.`,
+    });
+  } else if (hitboxInfo.size === 'colossal' && totalHp <= 250) {
+    factors.push({
+      type: 'anti-synergy',
+      points: -11,
+      title: isEn ? 'Giant Piñata' : 'Piñata Colosal',
+      description: isEn
+        ? `You have ${hitboxHero.name}'s colossal hitbox with only ${totalHp} HP from ${healthHero.name}. You get deleted in 0.5 seconds!`
+        : `Tienes la hitbox colosal de ${hitboxHero.name} pero solo ${totalHp} HP de ${healthHero.name}. ¡Te borran en medio segundo!`,
+    });
+  } else if (hitboxInfo.size === 'tiny' && (HIGH_MOBILITY_HEROES.has(ab1Hero.id) || HIGH_MOBILITY_HEROES.has(ab2Hero.id))) {
+    factors.push({
+      type: 'synergy',
+      points: 7,
+      title: isEn ? 'Untouchable Mosquito' : 'Mosquito Intocable',
+      description: isEn
+        ? `${hitboxHero.name}'s tiny hitbox paired with dive mobility will tilt the entire enemy lobby.`
+        : `La hitbox diminuta de ${hitboxHero.name} combinada con movilidad extrema va a desesperar al equipo rival.`,
+    });
+  }
+
+  // B. Role vs Health Pool
   if (chosenRole === 'tank' && totalHp <= 250) {
     factors.push({
       type: 'anti-synergy',
-      points: -12,
+      points: -11,
       title: isEn ? 'Paper Tank' : 'Tanque de Papel',
       description: isEn
-        ? `You drafted a Tank identity (${getSubroleDisplayName(chosenSubrole, 'en')}) with only ${totalHp} HP from ${healthHero.name}. You melt instantly on the frontline!`
-        : `Elegiste identidad de Tanque (${chosenSubrole.name}) pero con solo ${totalHp} HP de ${healthHero.name}. ¡Te derrites al primer paso en el frente!`,
+        ? `You drafted a Tank identity (${getSubroleDisplayName(chosenSubrole, 'en')}) with only ${totalHp} HP from ${healthHero.name}.`
+        : `Elegiste identidad de Tanque (${chosenSubrole.name}) pero con solo ${totalHp} HP de ${healthHero.name}.`,
     });
   } else if (chosenRole === 'tank' && totalHp >= 525) {
     factors.push({
       type: 'synergy',
-      points: 8,
+      points: 7,
       title: isEn ? 'Unbreakable Juggernaut' : 'Coloso Imparable',
       description: isEn
         ? `Your Tank identity paired with ${healthHero.name}'s ${totalHp} HP creates a true frontline raid boss.`
         : `Tu rol de Tanque combinado con los ${totalHp} HP de ${healthHero.name} crea un auténtico jefe final en el punto.`,
     });
-  } else if (chosenRole !== 'tank' && totalHp >= 475) {
+  }
+
+  // C. Major Perk Synergy / Anti-synergy with Role
+  if (chosenRole === 'damage' && PURE_HEAL_UTILITY_SUPPORTS.has(selectedPerk.hero.id)) {
     factors.push({
-      type: 'synergy',
-      points: 10,
-      title: isEn ? 'Raid Boss Health Pool' : 'Vida de Jefe Final',
+      type: 'anti-synergy',
+      points: -6,
+      title: isEn ? 'Band-Aid DPS Perk' : 'Perk de Curación en un DPS',
       description: isEn
-        ? `A ${getRoleLabel(chosenRole, 'en')} rocking ${totalHp} HP from ${healthHero.name}? Good luck to the enemy team trying to burst you down.`
-        : `¿Un ${getRoleLabel(chosenRole, 'es')} con ${totalHp} HP de ${healthHero.name}? Buena suerte al equipo rival intentando bajarte.`,
+        ? `Upgrading ${selectedPerk.hero.name}'s support piece on a DPS feels weird—your team wants eliminations, not bandages.`
+        : `Mejorar la pieza de apoyo de ${selectedPerk.hero.name} siendo DPS no pega mucho: tu equipo pide bajas, no venditas.`,
+    });
+  } else if (selectedPerk.isProPick) {
+    factors.push({
+      type: 'bonus',
+      points: 5,
+      title: isEn ? `OWCS Pro Perk: ${selectedPerk.perk.name}` : `Perk Pro OWCS: ${selectedPerk.perk.name}`,
+      description: isEn
+        ? `Smart Level-3 upgrade directly boosting your ${selectedPerk.sourceTraitName} (${selectedPerk.hero.name}).`
+        : `Mejora clave de Nivel 3 que potencia directamente tu ${selectedPerk.sourceTraitName} (${selectedPerk.hero.name}).`,
     });
   }
 
-  // B. DPS with pure healing Perk or Ultimate (user's exact example!)
-  if (chosenRole === 'damage' && PURE_HEAL_UTILITY_SUPPORTS.has(perkHero.id)) {
-    factors.push({
-      type: 'anti-synergy',
-      points: -8,
-      title: isEn ? 'Band-Aid DPS Perk' : 'Perk de Curación en un DPS',
-      description: isEn
-        ? `Taking ${perkHero.name}'s support perk on a DPS doesn't fit—your team needs eliminations, not bandages.`
-        : `Un DPS con el perk de apoyo de ${perkHero.name} no pinta nada: tu equipo pide bajas, no venditas.`,
-    });
-  }
+  // D. DPS with pure healing Ultimate
   if (chosenRole === 'damage' && PURE_HEAL_UTILITY_SUPPORTS.has(ultHero.id)) {
     factors.push({
       type: 'anti-synergy',
@@ -432,7 +620,7 @@ export function evaluateHeroDraft(
     });
   }
 
-  // C. Support without healing/utility vs True Support Kit
+  // E. Support without healing/utility vs True Support Kit
   const supportPieces = [weaponHero, ab1Hero, ab2Hero, ultHero].filter(h => h.role === 'support').length;
   if (chosenRole === 'support' && supportPieces === 0) {
     factors.push({
@@ -446,7 +634,7 @@ export function evaluateHeroDraft(
   } else if (chosenRole === 'support' && supportPieces >= 2) {
     factors.push({
       type: 'synergy',
-      points: 9,
+      points: 8,
       title: isEn ? 'OWCS-Grade Support Kit' : 'Kit de Soporte Nivel OWCS',
       description: isEn
         ? `Your Support subrole (${getSubroleDisplayName(chosenSubrole, 'en')}) pairs seamlessly with ${supportPieces} genuine support tools.`
@@ -454,12 +642,12 @@ export function evaluateHeroDraft(
     });
   }
 
-  // D. Subrole-specific synergies!
+  // F. Subrole-specific synergies
   if (chosenSubrole.id === 'tirador') {
     if (weaponHero.range === 'Largo' || weaponHero.range === 'Medio') {
       factors.push({
         type: 'synergy',
-        points: 9,
+        points: 8,
         title: isEn ? 'Deadly Sharpshooter' : 'Tirador Letal',
         description: isEn
           ? `${weaponHero.name}'s precision weapon triggers your Sharpshooter passive constantly to reset escapes.`
@@ -469,9 +657,9 @@ export function evaluateHeroDraft(
       factors.push({
         type: 'anti-synergy',
         points: -8,
-        title: isEn ? 'Sharpshooter With a Hammer?' : '¿Tirador sin Disparos Críticos?',
+        title: isEn ? 'Sharpshooter Without Crits?' : '¿Tirador sin Disparos Críticos?',
         description: isEn
-          ? `Your Sharpshooter passive rewards headshots, which barely works with ${weaponHero.name}'s weapon.`
+          ? `Your Sharpshooter passive rewards headshots, which is wasted with ${weaponHero.name}'s weapon.`
           : `Tu pasiva de Tirador premia disparos críticos a la cabeza, algo desperdiciado con el arma de ${weaponHero.name}.`,
       });
     }
@@ -488,25 +676,11 @@ export function evaluateHeroDraft(
     });
   }
 
-  if (
-    (chosenSubrole.id === 'flanqueador' || chosenSubrole.id === 'iniciador') &&
-    (HIGH_MOBILITY_HEROES.has(ab1Hero.id) || HIGH_MOBILITY_HEROES.has(ab2Hero.id))
-  ) {
-    factors.push({
-      type: 'synergy',
-      points: 8,
-      title: isEn ? 'Hyper-Mobile Menace' : 'Amenaza Hipermóvil',
-      description: isEn
-        ? `${getSubroleDisplayName(chosenSubrole, 'en')} passive + dive mobility lets you terrorize the enemy backline nonstop.`
-        : `Tu pasiva de ${chosenSubrole.name} + movilidad aérea/dive te permite aterrorizar la retaguardia rival sin castigo.`,
-    });
-  }
-
-  // E. Weapon vs Health combinations (Sniper Tank & Glass Melee)
+  // G. Weapon vs Health combinations
   if (weaponHero.range === 'Largo' && totalHp >= 450) {
     factors.push({
       type: 'synergy',
-      points: 8,
+      points: 7,
       title: isEn ? 'Armored Sniper' : 'Francotirador Blindado',
       description: isEn
         ? `Long-range lethal pressure from ${weaponHero.name} backed by ${totalHp} HP—completely impossible to duel!`
@@ -523,7 +697,7 @@ export function evaluateHeroDraft(
     });
   }
 
-  // F. Style Coherence Bonus (Dive / Brawl / Poke)
+  // H. Style Coherence Bonus
   const styleCounts: Record<string, number> = { dive: 0, brawl: 0, poke: 0 };
   Object.values(picks).forEach(h => {
     styleCounts[h.style] = (styleCounts[h.style] || 0) + 1;
@@ -533,26 +707,16 @@ export function evaluateHeroDraft(
     const styleName = dominantStyleEntry[0].toUpperCase();
     factors.push({
       type: 'bonus',
-      points: 7,
+      points: 6,
       title: isEn ? `Pure ${styleName} Identity` : `Coherencia Total ${styleName}`,
       description: isEn
         ? `${dominantStyleEntry[1]} out of 7 pieces share a ${styleName} playstyle—your entire kit flows together!`
         : `${dominantStyleEntry[1]} de tus 7 piezas comparten estilo ${styleName}: todo tu kit fluye a la perfección.`,
     });
-  } else if (dominantStyleEntry && dominantStyleEntry[1] === 3) {
-    const styleName = dominantStyleEntry[0].toUpperCase();
-    factors.push({
-      type: 'bonus',
-      points: 4,
-      title: isEn ? `Solid ${styleName} Core` : `Núcleo ${styleName} Sólido`,
-      description: isEn
-        ? `Good synergy across your kit leaning toward ${styleName} compositions.`
-        : `Buena sintonía general orientada a composiciones ${styleName}.`,
-    });
   }
 
   const synergyDelta = factors.reduce((sum, f) => sum + f.points, 0);
-  const totalScore = Math.max(15, Math.min(100, Math.round(baseScore + synergyDelta + 8)));
+  const totalScore = Math.max(15, Math.min(100, Math.round(baseScore + perkBonus + synergyDelta + 4)));
   const rank = getRankInfo(scoreToRankTier(totalScore));
 
   // 3. Archetype Title & Subtitle
@@ -566,16 +730,21 @@ export function evaluateHeroDraft(
     archetypeSubtitle = isEn
       ? 'Blizzard would hotfix-nerf this creation within 24 hours.'
       : 'Blizzard tendría que lanzar un hotfix en 24 horas para nerfear esta creación.';
+  } else if (hitboxInfo.size === 'colossal' && totalHp <= 250) {
+    archetypeTitle = isEn ? 'The Colossal Piñata' : 'La Piñata Colosal';
+    archetypeSubtitle = isEn
+      ? 'Impossible to miss, melts on sight. Free ultimate charge for the enemy team!'
+      : 'Imposible fallarte un tiro y te derrites al instante. ¡Carga de ulti gratis para el rival!';
+  } else if ((hitboxInfo.size === 'tiny' || hitboxInfo.size === 'compact') && totalHp >= 475) {
+    archetypeTitle = isEn ? 'The Ant-Man Tank' : 'El Tanque Hormiga';
+    archetypeSubtitle = isEn
+      ? 'Tiny hitbox + massive tank health pool. Certified nightmare fuel.'
+      : 'Hitbox diminuta + barra de vida de tanque. Pesadilla certificada.';
   } else if (chosenRole === 'tank' && totalHp <= 250) {
     archetypeTitle = isEn ? 'The Origami Tank' : 'El Tanque de Origami';
     archetypeSubtitle = isEn
       ? 'Huge heart, tiny health bar. Needs two pocket healers to survive.'
       : 'Corazón de tanque, barra de vida diminuta. Necesita dos soportes pegados.';
-  } else if (weaponHero.range === 'Largo' && totalHp >= 450) {
-    archetypeTitle = isEn ? 'Armored Siege Sniper' : 'Francotirador Blindado';
-    archetypeSubtitle = isEn
-      ? 'Terrifying long-range firepower wrapped in tank-level armor.'
-      : 'Potencia letal de largo alcance envuelta en blindaje de tanque.';
   } else if (chosenRole === 'support' && supportPieces === 0) {
     archetypeTitle = isEn ? 'Undercover DPS Support' : 'Soporte DPS Clandestino';
     archetypeSubtitle = isEn
@@ -609,16 +778,19 @@ export function evaluateHeroDraft(
       const trait = getSlotTraitForHero(h, slot.id, lang);
       return `${slot.emoji} ${isEn ? slot.shortEn : slot.shortEs}: ${trait.title} (${h.name})`;
     }),
+    `🌟 ${isEn ? 'Major Perk' : 'Perk Mayor'}: ${selectedPerk.perk.name} (${selectedPerk.hero.name})`,
   ];
 
   return {
     totalScore,
     baseScore,
     synergyDelta,
+    perkBonus,
     rank,
     archetypeTitle,
     archetypeSubtitle,
     slotScores,
+    selectedPerk,
     factors,
     shareText: lines.join('\n'),
   };

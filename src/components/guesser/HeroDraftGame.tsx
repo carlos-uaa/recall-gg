@@ -13,6 +13,7 @@ import {
   TrendingDown,
   Lock,
   Trophy,
+  Star,
 } from 'lucide-react';
 import type { Hero } from '../../types/game';
 import type { Language } from '../../utils/i18n';
@@ -23,8 +24,11 @@ import { getSubroleForHero, getSubroleDisplayName } from '../../games/overwatch/
 import {
   DRAFT_SLOTS,
   type DraftSlotId,
+  type DraftPerkOption,
   generateDraftPool,
   getSlotTraitForHero,
+  getHitboxForHero,
+  getEligibleMajorPerksForDraft,
   evaluateHeroDraft,
   getRoleLabel,
 } from '../../core/heroDraftEngine';
@@ -45,6 +49,7 @@ export const HeroDraftGame: React.FC<HeroDraftGameProps> = ({
   const [pool, setPool] = useState<Hero[]>(() => generateDraftPool('daily'));
   const [poolIndex, setPoolIndex] = useState<number>(0);
   const [picks, setPicks] = useState<Partial<Record<DraftSlotId, Hero>>>({});
+  const [selectedPerk, setSelectedPerk] = useState<DraftPerkOption | null>(null);
   const [skipUsed, setSkipUsed] = useState<boolean>(false);
   const [isSpinning, setIsSpinning] = useState<boolean>(false);
   const [spinDisplayHero, setSpinDisplayHero] = useState<Hero | null>(null);
@@ -53,7 +58,10 @@ export const HeroDraftGame: React.FC<HeroDraftGameProps> = ({
   const spinTimerRef = useRef<number | null>(null);
 
   const filledCount = Object.keys(picks).length;
-  const isCompleted = filledCount === DRAFT_SLOTS.length;
+  const allSlotsFilled = filledCount === DRAFT_SLOTS.length;
+  const isPerkPhase = allSlotsFilled && !selectedPerk;
+  const isCompleted = allSlotsFilled && Boolean(selectedPerk);
+
   const currentHero = pool[poolIndex] || OVERWATCH_HEROES[0];
   const displayedHero = isSpinning && spinDisplayHero ? spinDisplayHero : currentHero;
 
@@ -84,7 +92,6 @@ export const HeroDraftGame: React.FC<HeroDraftGameProps> = ({
     }, 65);
   }, []);
 
-  // Cleanup interval on unmount
   useEffect(() => {
     return () => {
       if (spinTimerRef.current) window.clearInterval(spinTimerRef.current);
@@ -98,6 +105,7 @@ export const HeroDraftGame: React.FC<HeroDraftGameProps> = ({
       setPool(nextPool);
       setPoolIndex(0);
       setPicks({});
+      setSelectedPerk(null);
       setSkipUsed(false);
       setCopied(false);
       if (nextPool[0]) {
@@ -108,7 +116,7 @@ export const HeroDraftGame: React.FC<HeroDraftGameProps> = ({
   );
 
   const handleAssignSlot = (slotId: DraftSlotId) => {
-    if (isSpinning || isCompleted || picks[slotId]) return;
+    if (isSpinning || allSlotsFilled || picks[slotId]) return;
 
     const nextPicks: Partial<Record<DraftSlotId, Hero>> = {
       ...picks,
@@ -117,13 +125,7 @@ export const HeroDraftGame: React.FC<HeroDraftGameProps> = ({
     setPicks(nextPicks);
 
     const nextFilled = Object.keys(nextPicks).length;
-    if (nextFilled >= DRAFT_SLOTS.length) {
-      // Completed! Evaluate and fire confetti if strong build
-      const result = evaluateHeroDraft(nextPicks as Record<DraftSlotId, Hero>, language);
-      if (result.totalScore >= 75) {
-        confetti({ particleCount: 110, spread: 80, origin: { y: 0.55 } });
-      }
-    } else {
+    if (nextFilled < DRAFT_SLOTS.length) {
       const nextIdx = poolIndex + 1;
       setPoolIndex(nextIdx);
       if (pool[nextIdx]) {
@@ -133,7 +135,7 @@ export const HeroDraftGame: React.FC<HeroDraftGameProps> = ({
   };
 
   const handleSkipHero = () => {
-    if (skipUsed || isSpinning || isCompleted) return;
+    if (skipUsed || isSpinning || allSlotsFilled) return;
     const nextIdx = poolIndex + 1;
     if (!pool[nextIdx]) return;
     setSkipUsed(true);
@@ -141,10 +143,24 @@ export const HeroDraftGame: React.FC<HeroDraftGameProps> = ({
     triggerSpinAnimation(pool[nextIdx]);
   };
 
+  const eligiblePerks = useMemo(() => {
+    if (!allSlotsFilled) return [];
+    return getEligibleMajorPerksForDraft(picks as Record<DraftSlotId, Hero>, language);
+  }, [allSlotsFilled, picks, language]);
+
+  const handleSelectMajorPerk = (perkOpt: DraftPerkOption) => {
+    if (!allSlotsFilled) return;
+    setSelectedPerk(perkOpt);
+    const result = evaluateHeroDraft(picks as Record<DraftSlotId, Hero>, perkOpt, language);
+    if (result.totalScore >= 75) {
+      confetti({ particleCount: 120, spread: 85, origin: { y: 0.55 } });
+    }
+  };
+
   const evaluation = useMemo(() => {
-    if (!isCompleted) return null;
-    return evaluateHeroDraft(picks as Record<DraftSlotId, Hero>, language);
-  }, [isCompleted, picks, language]);
+    if (!isCompleted || !selectedPerk) return null;
+    return evaluateHeroDraft(picks as Record<DraftSlotId, Hero>, selectedPerk, language);
+  }, [isCompleted, picks, selectedPerk, language]);
 
   const handleCopyShare = async () => {
     if (!evaluation) return;
@@ -159,7 +175,11 @@ export const HeroDraftGame: React.FC<HeroDraftGameProps> = ({
 
   const displayedKit = OVERWATCH_HERO_KITS[displayedHero.id];
   const displayedSubrole = getSubroleForHero(displayedHero.id);
+  const displayedHitbox = getHitboxForHero(displayedHero);
   const heroAccent = displayedKit?.accentColor || '#f97316';
+
+  const totalSteps = DRAFT_SLOTS.length + 1; // 7 roulette slots + 1 Major Perk choice
+  const completedSteps = filledCount + (selectedPerk ? 1 : 0);
 
   return (
     <div className="space-y-5">
@@ -173,15 +193,15 @@ export const HeroDraftGame: React.FC<HeroDraftGameProps> = ({
           <div>
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-fuchsia-500/15 border border-fuchsia-500/35 text-fuchsia-400 text-[11px] font-black uppercase tracking-wider mb-1.5">
               <Dices className="w-3.5 h-3.5" />
-              <span>{isEn ? 'HERO ROULETTE · 7 ROUNDS' : 'RULETA DE HÉROES · 7 RONDAS'}</span>
+              <span>{isEn ? '7-SLOT ROULETTE + LEVEL 3 PERK' : 'RULETA DE 7 CASILLAS + PERK NIVEL 3'}</span>
             </div>
             <h2 className={`text-xl sm:text-2xl font-black tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
               {isEn ? 'Build Your Hero (OW2 Draft)' : 'Arma tu Héroe (Ruleta OW2)'}
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
               {isEn
-                ? 'A random hero appears each round. Lock one of their traits into an empty slot and build the ultimate kit!'
-                : 'Cada ronda sale un héroe aleatorio. Asigna uno de sus atributos a una casilla libre y arma el kit más roto posible.'}
+                ? 'Draft 7 hero traits (including Role/Subrole & Hitbox), then pick a real Major Perk from the kit you built!'
+                : 'Arma 7 atributos (incluyendo Rol/Subrol y Hitbox) y al final elige una Perk Mayor real de las habilidades que sí seleccionaste.'}
             </p>
           </div>
 
@@ -243,27 +263,31 @@ export const HeroDraftGame: React.FC<HeroDraftGameProps> = ({
             <span className="font-bold text-slate-400">
               {isCompleted
                 ? isEn
-                  ? 'Draft Complete!'
+                  ? 'Hero Complete!'
                   : '¡Héroe Completado!'
+                : isPerkPhase
+                ? isEn
+                  ? 'Final Phase: Choose Your Level-3 Major Perk!'
+                  : 'Fase Final: ¡Elige tu Perk Mayor de Nivel 3!'
                 : isEn
                 ? `Round ${filledCount + 1} of ${DRAFT_SLOTS.length}`
                 : `Ronda ${filledCount + 1} de ${DRAFT_SLOTS.length}`}
             </span>
             <span className="font-mono font-bold text-fuchsia-400">
-              {filledCount}/{DRAFT_SLOTS.length} {isEn ? 'slots locked' : 'casillas'}
+              {completedSteps}/{totalSteps}
             </span>
           </div>
           <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-fuchsia-500 via-purple-500 to-orange-500 transition-all duration-300"
-              style={{ width: `${(filledCount / DRAFT_SLOTS.length) * 100}%` }}
+              className="h-full rounded-full bg-gradient-to-r from-fuchsia-500 via-purple-500 to-amber-400 transition-all duration-300"
+              style={{ width: `${(completedSteps / totalSteps) * 100}%` }}
             />
           </div>
         </div>
       </div>
 
-      {/* ACTIVE ROULETTE SPOTLIGHT (WHEN NOT COMPLETED) */}
-      {!isCompleted && (
+      {/* PHASE 1: ACTIVE ROULETTE SPOTLIGHT */}
+      {!allSlotsFilled && (
         <div
           style={{
             borderColor: `color-mix(in oklab, ${heroAccent} 55%, ${isDark ? '#1e293b' : '#cbd5e1'})`,
@@ -321,6 +345,9 @@ export const HeroDraftGame: React.FC<HeroDraftGameProps> = ({
                   <span className="px-2 py-0.5 rounded-lg text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                     {displayedKit?.hitpoints?.total || 250} HP
                   </span>
+                  <span className="px-2 py-0.5 rounded-lg text-[11px] font-mono font-bold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+                    📏 {isEn ? displayedHitbox.labelEn : displayedHitbox.labelEs}
+                  </span>
                 </div>
               </div>
             </div>
@@ -351,7 +378,89 @@ export const HeroDraftGame: React.FC<HeroDraftGameProps> = ({
         </div>
       )}
 
-      {/* FINAL EVALUATION BANNER (WHEN COMPLETED) */}
+      {/* PHASE 2: LEVEL 3 MAJOR PERK SELECTION (FROM DRAFTED KIT ONLY!) */}
+      {isPerkPhase && (
+        <div
+          className={`border-2 border-amber-500/60 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 ${
+            isDark
+              ? 'bg-gradient-to-br from-amber-950/35 via-slate-900 to-slate-900'
+              : 'bg-gradient-to-br from-amber-50 via-white to-orange-50/40'
+          }`}
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-400 text-[10px] font-black uppercase tracking-wider mb-1.5">
+                <Star className="w-3.5 h-3.5 fill-current" />
+                <span>{isEn ? 'LEVEL 3 UPGRADE · KIT-MATCHED PERKS' : 'SUBIDA A NIVEL 3 · PERKS DE TU PROPIO KIT'}</span>
+              </div>
+              <h3 className={`text-xl sm:text-2xl font-black tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                {isEn ? 'Choose Your Major Perk' : 'Elige tu Perk Mayor'}
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+                {isEn
+                  ? 'Every perk below belongs to a weapon, ability, or ultimate you actually drafted. Pick the strongest upgrade!'
+                  : 'Todas estas perks pertenecen a héroes de los que SÍ elegiste su arma, habilidad o definitiva. ¡Elige la mejor mejora para tu kit!'}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {eligiblePerks.map(opt => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => handleSelectMajorPerk(opt)}
+                className={`group text-left p-4 rounded-2xl border-2 transition-all duration-200 flex items-start gap-3.5 cursor-pointer hover:scale-[1.015] ${
+                  isDark
+                    ? 'bg-slate-900/90 border-slate-700 hover:border-amber-400 hover:bg-amber-950/25 shadow-lg'
+                    : 'bg-white border-slate-200 hover:border-amber-500 hover:bg-amber-50/50 shadow-sm'
+                }`}
+              >
+                <div className="w-14 h-14 rounded-xl bg-slate-950 border border-amber-500/40 p-1.5 flex items-center justify-center flex-shrink-0 shadow">
+                  {opt.perk.icon ? (
+                    <img
+                      src={opt.perk.icon}
+                      alt={opt.perk.name}
+                      className="w-full h-full object-contain"
+                    />
+                  ) : (
+                    <Star className="w-6 h-6 text-amber-400" />
+                  )}
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span className="text-[10px] font-mono font-black uppercase text-amber-400">
+                      {isEn ? opt.sourceSlotLabelEn : opt.sourceSlotLabelEs} · {opt.hero.name}
+                    </span>
+                    {opt.isProPick && (
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-amber-500 text-slate-950 shadow-sm">
+                        ★ PRO PICK
+                      </span>
+                    )}
+                  </div>
+                  <h4
+                    className={`text-sm sm:text-base font-black mt-0.5 group-hover:text-amber-400 transition ${
+                      isDark ? 'text-white' : 'text-slate-900'
+                    }`}
+                  >
+                    {opt.perk.name}
+                  </h4>
+                  <p className={`text-xs mt-1 leading-snug ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                    {opt.perk.description}
+                  </p>
+                  <div className="mt-2 text-[10px] font-mono text-slate-400">
+                    {isEn ? 'Upgrades:' : 'Potencia tu:'}{' '}
+                    <span className="text-orange-400 font-bold">{opt.sourceTraitName}</span>
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* PHASE 3: FINAL EVALUATION BANNER */}
       {isCompleted && evaluation && (
         <div
           style={{
@@ -388,7 +497,8 @@ export const HeroDraftGame: React.FC<HeroDraftGameProps> = ({
                     {getRankDisplayName(evaluation.rank, language)}
                   </span>
                   <span className="text-xs font-mono font-bold text-slate-400">
-                    {isEn ? 'Base' : 'Base'}: {evaluation.baseScore} · {isEn ? 'Synergy' : 'Sinergia'}:{' '}
+                    Base: {evaluation.baseScore} · Perk: +{evaluation.perkBonus} ·{' '}
+                    {isEn ? 'Synergy' : 'Sinergia'}:{' '}
                     {evaluation.synergyDelta >= 0 ? `+${evaluation.synergyDelta}` : evaluation.synergyDelta}
                   </span>
                 </div>
@@ -452,6 +562,48 @@ export const HeroDraftGame: React.FC<HeroDraftGameProps> = ({
                 </button>
               </div>
             </div>
+          </div>
+
+          {/* Chosen Major Perk Highlight */}
+          <div
+            className={`p-3.5 rounded-2xl border flex items-center justify-between gap-3 ${
+              isDark ? 'bg-amber-950/25 border-amber-500/40' : 'bg-amber-50 border-amber-300'
+            }`}
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-xl bg-slate-950 border border-amber-500/40 p-1 flex items-center justify-center flex-shrink-0">
+                {evaluation.selectedPerk.perk.icon ? (
+                  <img
+                    src={evaluation.selectedPerk.perk.icon}
+                    alt={evaluation.selectedPerk.perk.name}
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <Star className="w-5 h-5 text-amber-400" />
+                )}
+              </div>
+              <div>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-[10px] font-mono font-black uppercase text-amber-400">
+                    🌟 {isEn ? 'MAJOR PERK (LV. 3)' : 'PERK MAYOR (NV. 3)'} · {evaluation.selectedPerk.hero.name}
+                  </span>
+                  {evaluation.selectedPerk.isProPick && (
+                    <span className="px-1.5 py-0.2 rounded bg-amber-500 text-slate-950 text-[9px] font-black uppercase">
+                      ★ PRO PICK
+                    </span>
+                  )}
+                </div>
+                <div className={`text-sm font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                  {evaluation.selectedPerk.perk.name}
+                </div>
+                <p className="text-[11px] text-slate-400 leading-snug">
+                  {evaluation.selectedPerk.perk.description}
+                </p>
+              </div>
+            </div>
+            <span className="px-2.5 py-1 rounded-xl bg-amber-500/20 text-amber-400 font-mono text-xs font-black flex-shrink-0">
+              +{evaluation.perkBonus} pts
+            </span>
           </div>
 
           {/* Synergies & Anti-Synergies Breakdown */}
@@ -520,7 +672,7 @@ export const HeroDraftGame: React.FC<HeroDraftGameProps> = ({
             <button
               key={slot.id}
               type="button"
-              disabled={isLocked || isSpinning || isCompleted}
+              disabled={isLocked || isSpinning || allSlotsFilled}
               onClick={() => handleAssignSlot(slot.id)}
               className={`group text-left rounded-2xl border-2 p-3.5 transition-all duration-200 flex flex-col justify-between gap-2.5 relative overflow-hidden ${
                 isLocked
@@ -585,7 +737,7 @@ export const HeroDraftGame: React.FC<HeroDraftGameProps> = ({
                       src={displayTrait.icon}
                       alt={displayTrait.title}
                       className={`w-full h-full ${
-                        slot.id === 'role-subrole' || slot.id === 'health'
+                        slot.id === 'role-subrole' || slot.id === 'health' || slot.id === 'hitbox'
                           ? 'object-cover object-top rounded-lg'
                           : 'object-contain'
                       }`}
