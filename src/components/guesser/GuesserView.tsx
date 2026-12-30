@@ -4,6 +4,7 @@ import { OVERWATCH_HEROES } from '../../games/overwatch/heroes';
 import { OVERWATCH_HERO_KITS } from '../../games/overwatch/heroKits';
 import { compareGuess, getDailyHero, getRandomHero } from '../../core/guesserEngine';
 import { HeroAvatar } from '../common/HeroAvatar';
+import { HeroDraftGame } from './HeroDraftGame';
 import { TRANSLATIONS, type Language } from '../../utils/i18n';
 import confetti from 'canvas-confetti';
 import {
@@ -27,6 +28,7 @@ import {
   ArrowRight,
   Crosshair,
   Shuffle,
+  Dices,
 } from 'lucide-react';
 
 interface GuesserViewProps {
@@ -34,7 +36,7 @@ interface GuesserViewProps {
   theme?: 'dark' | 'light';
 }
 
-type ArcadeGameId = 'classic' | 'kit-quiz' | 'counter-clash' | 'silhouette';
+type ArcadeGameId = 'classic' | 'kit-quiz' | 'counter-clash' | 'silhouette' | 'hero-draft';
 
 export type SilhouetteCategory = 'mixed' | 'weapon' | 'ability-icon' | 'hero-icon' | 'hero-silhouette';
 type ConcreteVisualKind = Exclude<SilhouetteCategory, 'mixed'>;
@@ -521,6 +523,17 @@ export const GuesserView: React.FC<GuesserViewProps> = ({ language = 'es', theme
       icon: <Eye className="w-5 h-5" />,
       accentCls: 'from-orange-500 to-rose-600 border-orange-400/50 shadow-orange-500/25',
     },
+    {
+      id: 'hero-draft',
+      title: language === 'en' ? 'Build Your Hero' : 'Arma tu Héroe',
+      subtitle:
+        language === 'en'
+          ? 'Roulette draft: pick 7 hero traits and get rated from Bronze to Top 500'
+          : 'Ruleta de 7 rondas: combina atributos de héroes y recibe tu rango OW2',
+      badge: language === 'en' ? 'HOT' : 'NUEVO',
+      icon: <Dices className="w-5 h-5" />,
+      accentCls: 'from-fuchsia-600 to-purple-600 border-fuchsia-400/50 shadow-fuchsia-500/25',
+    },
   ];
 
   const silKit = OVERWATCH_HERO_KITS[silHero.id];
@@ -534,7 +547,7 @@ export const GuesserView: React.FC<GuesserViewProps> = ({ language = 'es', theme
   return (
     <div className="max-w-5xl mx-auto space-y-5 sm:space-y-6">
       {/* 1. ARCADE GAME SELECTOR CARDS */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
         {arcadeModes.map(mode => {
           const isSelected = activeGame === mode.id;
           return (
@@ -1579,6 +1592,11 @@ export const GuesserView: React.FC<GuesserViewProps> = ({ language = 'es', theme
             </div>
           </div>
         </div>
+      )}
+
+      {/* GAME 5: BUILD YOUR HERO (ROULETTE DRAFT) */}
+      {activeGame === 'hero-draft' && (
+        <HeroDraftGame language={language} theme={theme} />
       )}
     </div>
   );
